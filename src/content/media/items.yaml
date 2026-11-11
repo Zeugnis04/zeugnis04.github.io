@@ -1,4 +1,15 @@
 items:
+  - title: "コンビニ人間"
+    creator: "村田沙耶香"
+    photo: "https://is1-ssl.mzstatic.com/image/thumb/Publication128/v4/c6/2f/99/c62f9938-3183-dc78-c4ae-090e3476f12d/1679113000000000000K.jpg/1200x900wy.jpg"
+    date: "2026-11"
+    kind: "book"
+  - title: "ドライブ・マイ・カー"
+    creator: "濱口竜介"
+    photo: "https://s3.amazonaws.com/criterion-production/janus_promo_packages/604-/DMC_forApple_original.jpg"
+    date: "2026-11"
+    kind: "movie"
+    year: 2021
   - title: "Live at Terminal 5"
     creator: "JPEGMAFIA"
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/JPEGMAFIA_%2848548470972%29.jpg/960px-JPEGMAFIA_%2848548470972%29.jpg"
