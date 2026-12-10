@@ -587,6 +587,20 @@ article p.marginfigure-block .marginnote {
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Noto Serif Georgian';
+  src: url('/fonts/Georgian/NotoSerifGeorgian-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Serif Georgian';
+  src: url('/fonts/Georgian/NotoSerifGeorgian-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
 .korean-font-post {
   // font-size: 90% !important;
   font-family: adobe-caslon-pro, et-book, 'OnulSamhwa', sandoll-myeongjoneo1,"source-han-serif-sc", adobe-tamil, linotype-devanagari, "Times New Roman", serif !important;

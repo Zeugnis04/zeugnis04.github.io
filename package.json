@@ -8,7 +8,8 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "migrate:posts": "node scripts/migrate-posts.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "photos": "node scripts/prep-photos.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -24,6 +25,7 @@
     "typescript": "^5.7.0"
   },
   "devDependencies": {
-    "image-size": "^2.0.2"
+    "image-size": "^2.0.2",
+    "sharp": "^0.35.4"
   }
 }
