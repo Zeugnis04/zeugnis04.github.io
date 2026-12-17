@@ -20,6 +20,7 @@ const blog = defineCollection({
     full_width: z.boolean().optional(),
     korean: z.boolean().optional(),
     lightbox: z.boolean().optional(),
+    toc: z.boolean().optional(),
   }),
 });
 

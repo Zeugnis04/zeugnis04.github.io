@@ -1,0 +1,34 @@
+---
+// Numbered table of contents for posts with `toc: true`, using the markup
+// the Jekyll site's TOC had (styled in _site-style.scss): sections (h2)
+// numbered 1, 2, …; subsections (h3) numbered 1.1, 1.2, … and indented.
+import type { MarkdownHeading } from "astro";
+
+type Props = { headings: MarkdownHeading[] };
+
+const items: { slug: string; text: string; num: string; sub: boolean }[] = [];
+let section = 0;
+let subsection = 0;
+for (const h of Astro.props.headings) {
+  if (h.depth === 2) {
+    section += 1;
+    subsection = 0;
+    items.push({ slug: h.slug, text: h.text, num: `${section}`, sub: false });
+  } else if (h.depth === 3 && section > 0) {
+    subsection += 1;
+    items.push({ slug: h.slug, text: h.text, num: `${section}.${subsection}`, sub: true });
+  }
+}
+---
+{items.length > 0 && (
+  <nav class="table-of-contents" aria-label="Table of contents">
+    <ul class="toc-list">
+      {items.map((item) => (
+        <li class:list={[item.sub && "toc-sub"]}>
+          <span class="toc-num">{item.num}</span>
+          <a class="toc-text" href={`#${item.slug}`}>{item.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

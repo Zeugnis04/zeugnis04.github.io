@@ -1,35 +1,234 @@
 ---
 slug: pourover-coffee-guide
 title: "Starting pourover coffee"
-date: 2026-12-10
+date: 2026-12-14
 tags: [coffee, food-culture]
 lightbox: true
-draft: true
+toc: true
 ---
 
 import Figure from "@/components/Figure.astro";
 import Gallery from "@/components/Gallery.astro";
 import Sidenote from "@/components/Sidenote.astro";
 import NewThought from "@/components/NewThought.astro";
+import MarginFigure from "@/components/MarginFigure.astro";
 
-<NewThought>Opening line</NewThought> — who this guide is for, and how I started ([Beginning coffee](/blog/beginning-coffee/)).
+<NewThought>Start brewing your coffee!</NewThought> This guide is mostly about starting pour-over, as that is what I am most comfortable with, and it is one of the brewing methods with the highest potential for getting the most out of the beans.
 
-## Why pourover?
+## Why pour-over?
+
+What is pour-over? Pour-over is a manual method of brewing coffee, where you pour hot water directly over a coffee bed held in a filter. The filter is usually a paper filter, which traps the oils and fines. The term *drip* is also commonly used to describe pour-over coffee, but since in some regions it refers to coffee brewed in large batches by machines, I will use pour-over as the preferred term. *Filter coffee* is also used, which focuses on the fact that there is a filter separating the coffee grounds from the coffee. There is also a historical aspect to this range of terms. Japan, which prefers the term *drip coffee*, kept focusing on manual brewing, often using thin streams or drops of water to extract a stronger, more concentrated coffee. Meanwhile, a lot of Western countries moved to automatic drip machines from the 1970s on, and manual brewing became a niche until around 2005, when the Hario V60 and the slow, methodical Japanese style caught on online and started the modern pour-over revival. As a result, some people differentiate the terms *drip* and *pour-over*: *drip* is the larger category, while *pour-over* describes the modern way of brewing with a recipe based on weight and time. ([CoffeeGeek has a good history of pour-over](https://coffeegeek.com/opinions/history-technology/pour-over-history-and-development/) if you want to read more.) However, this distinction is not made universally, so it is better to be aware of what you are actually practicing than to be too confined by the definitions of brewing methods.
 
 ## What to buy
 
-### Dripper and server
+In this section, I list the things to buy in order to start brewing your own coffee with the pour-over method, from mandatory to less necessary. That said, everything listed here is generally good to have if you want to fully enjoy brewing.
+
+### Dripper
+
+Dripper: necessary
+
+<Gallery
+  base="pourover-coffee-guide"
+  images={[
+    { src: "v60.webp", caption: "My plastic Hario V60 on a Hario server" },
+    {
+      src: "hario-v60.jpg",
+      caption: "A ceramic Hario V60. Photo: Olgierd Rudak, [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Hario_V60_dripper_(30519007832).jpg)",
+      alt: "A white ceramic Hario V60 dripper on a cup",
+    },
+    { src: "v60-neo.jpg", caption: "The Hario V60 Neo" },
+  ]}
+/>
+
+Drippers are the devices that hold the filter, where you place the ground coffee. Drippers in general are, thankfully, very cheap and cost-efficient. One of the most widely used and recommended is Hario's V60 --- a plastic Japanese dripper, and one of the drippers that started the whole pour-over scene we have now. Its name comes from the angle of this conical dripper's slope, 60 degrees. It has spiral ribs on the inside surface of the dripper to let the water flow down faster. A recent innovation on this dripper, the Hario V60 Neo, has many more ribs, giving it a faster drawdown time.
+
+The Hario V60 is definitely my recommended first buy for a beginner. It has been around for a long time, and as one of the most universally used drippers, it has an abundance of recipes written specifically for it, which is important for beginners without their own go-to recipes. Quality-wise, it is again a very cheap but extremely versatile dripper, capable of pretty much any style you aim for. There is nearly no compromise in quality with this dripper, so there are many great reasons to recommend it to all beginners.
+
+Later on, there are many more drippers to choose from, falling into two big categories --- conical drippers and flat-bottom drippers, depending on the shape of the dripper. Conical drippers, like the V60, have a single hole at the bottom and a deeper coffee bed, so the flow of water depends a lot on how you pour. This gives you more control, but is also less forgiving. Flat-bottom drippers, like the Kalita Wave<MarginFigure id="kalita-wave" src="pourover-coffee-guide/kalita-wave.jpg" caption="A Kalita Wave, a flat-bottom dripper. Photo: Olgierd Rudak, [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Kalita_Wave_Steel_coffee_dripper_(31187297112).jpg)" />, have a wider, flatter coffee bed that extracts more evenly, so they are more consistent and forgiving, and often give a rounder, sweeter cup. In general, drippers are fairly cheap compared to all the other equipment you might need before enjoying coffee.
+
+### Carafe
+
+Carafe: completely optional
+
+Carafes, or servers, are sort of pitchers that you place the dripper on top of<MarginFigure id="v60-server" src="pourover-coffee-guide/v60-server.jpg" caption="Hario V60 Range Server" />. They are pretty much not necessary, but aesthetically, they contribute a lot. Having a beautiful, transparent carafe that gives you a sneak peek of the coffee you brew definitely adds to the ritual of having a nice cup daily, so it is good to have one. Also, as they are usually not pricey, or come with drippers as a set, it is not a big bleed to get one yourself. There is also a practical reason: as I will suggest later, it is important to gently let your brew mix together, because the concentration of the coffee changes a lot over the whole brewing process, and mixing gives you a homogeneous representation of your brew. While brewing directly from your dripper into your cup is definitely possible, it may be a bit harder to give it a light swirl without spilling your coffee. There are also specific carafes designed to make swirling easier, while also helping aerate your coffee.
+
+{/* TODO: add src/assets/img/pourover-coffee-guide/icosa-carafe.jpg, then put this after "specific carafes" above:
+<MarginFigure id="icosa-carafe" src="pourover-coffee-guide/icosa-carafe.jpg" caption="ICOSA carafe" />
+*/}
 
 ### Grinder
 
+Grinder: pretty much necessary
+
+Grinders are one of the most economically impactful expenses in starting coffee. While buying pre-ground coffee or using a cheap grinder is an option for a lot of people, if you would like to enjoy pour-over coffee, the grinder contributes very much to having a good cup, and is therefore important.
+
+Before we get into grinders, I again want to emphasize that having a grinder of any quality is better than buying pre-ground coffee. Pre-ground coffee is a big no-no! A lot of the fragrance in coffee beans flies away very easily, and grinding speeds up the process so much. If you truly want good coffee, this is the first thing you might want to do --- grind your coffee right before you brew. Also, grinding your coffee on the spot really contributes to the ritual, as it fills your room with so much fragrance.
+
+There are two big kinds of grinders --- hand mills and electric grinders. I generally recommend that beginners use a hand mill, as it gives you better results in the same price range; electric grinders generally get much more expensive while giving you pretty much the same results as a hand mill. One of the few advantages of an electric grinder is convenience, as it saves you the time and energy of grinding coffee. However, this is a small effect if you only brew a few cups of coffee a day, since you do not own a café.
+
+For hand mills, there are many choices available, and the variety will only grow as time passes. It is very important that the grinder you buy lets you control the grind size, as it is one of the key variables of pour-over coffee. Unfortunately, there are not many ways to control it with a grinder that lacks this function. Grinders of good quality are, unfortunately, generally pricey. However, companies in China have been making affordable grinders of good quality, including Timemore (the Chestnut C3) and Kingrinder (I started with the K6), so these are good choices. 1Zpresso from Taiwan is also a popular choice, with models like the ZP6 Special made with pour-over in mind. If you are willing to spend more of your budget on your hobby, it is also good to start with one of the best hand mills --- the Comandante C40. As a grinder is pretty much a one-time purchase, it is easier to justify the bleed. It also helps greatly to use a widely used grinder, as a lot of recipes give the grind size as a number of *clicks* on a specific grinder, and calibrating the grind size on a niche grinder takes a lot of time and beans.
+
+<Gallery
+  base="pourover-coffee-guide"
+  images={[
+    { src: "timemore-c3.jpg", caption: "Timemore Chestnut C3" },
+    { src: "kingrinder-k6.jpg", caption: "Kingrinder K6" },
+    { src: "comandante-c40.jpg", caption: "Comandante C40" },
+  ]}
+/>
+
 ### Kettle
+
+Kettle: mandatory; temperature control: great to have, but not necessary
+
+Kettles are again a big part of the budget, as pour-over requires a kettle with a gooseneck spout<MarginFigure id="hario-buono" src="pourover-coffee-guide/hario-buono-kettle.jpg" caption="A gooseneck spout, here on a Hario Buono stovetop kettle" />, so that you can control the amount of water coming out of it. At the very least, you need a thin spout so that you can pour water properly onto the coffee bed at a moderate flow. Water temperature is also a very important variable in pour-over coffee. A lot of the good kettles have a temperature setting that keeps the water steady at a set temperature. While this function is greatly helpful, it is not strictly necessary, because you can always lower the water temperature by waiting a few minutes after the water boils, though this requires an additional thermometer to check the water temperature. This is also the old-school way of doing it, so it is up to you, but I still recommend buying a kettle with temperature control.
+
+Some kettle recommendations include, again, some of Timemore's cheaper options, and there are also many *copies* of famous kettles like the Fellow Stagg EKG and the Brewista Artisan, which are some of the most acclaimed kettles for coffee. Please read reviews before you buy --- as they have different traits. For example, the Fellow is known for a slow flow of water, while the Brewista has a wider range of flow rates for pouring. Thermostat accuracy is also worth considering, as it decides how reliable the temperature your kettle displays is. But anyway, any kettle with a gooseneck spout and a temperature setting will do the job, so spend accordingly.
+
+{/* TODO: add fellow-stagg-ekg.jpg and brewista-artisan.jpg to src/assets/img/pourover-coffee-guide/, then uncomment
+<Gallery
+  base="pourover-coffee-guide"
+  images={[
+    { src: "fellow-stagg-ekg.jpg", caption: "Fellow Stagg EKG", alt: "A matte black Fellow Stagg EKG electric gooseneck kettle" },
+    { src: "brewista-artisan.jpg", caption: "Brewista Artisan", alt: "A Brewista Artisan electric gooseneck kettle" },
+  ]}
+/>
+*/}
 
 ### Scale
 
+Scale: almost mandatory
+
+Scales are also a key part of brewing, as the modern pour-over method is based on the amount (weight) of water you pour at specific times. That is why coffee scales come with a built-in timer, so that you don't need a separate timer for brewing. Fortunately, basic coffee scales do the job, and you can find cheap ones for less than $10. I personally use a cheap coffee scale that I bought from AliExpress, which is sensitive enough and does the whole job!
+
 ## Where to source beans
+
+Sourcing beans is the next step once you have all the equipment ready. This is kind of a tricky part, as availability of beans greatly depend on the regions that you are staying, and also greatly changes the pool of local café access you have too. A good starting point might be buying beans from a local coffee shop that serves quality pour-over coffee, given that they are available around your area. However, a lot of places, unfortunately, have access to quality pour-over coffee, and could be harder in that case to source beans. Then you would have to order from roasters that sell roasted coffee online, and for the U.S. for example, you have several options for that.
+
+How would you pick your coffee? Coffee is usually named after where it comes from (country and region), along with, if applicable, information about the farm or producer, the batch or lot, the variety of the coffee plant, and the way it was processed (washed, natural, honey, and so on). For example, a bag labeled *Ethiopia Yirgacheffe Konga Washed* tells you the country (Ethiopia), the region (Yirgacheffe), the washing station or cooperative (Konga), and the process (washed). A more detailed label might read *Colombia Huila, Finca El Paraíso, Gesha, Natural*, adding the farm and the variety. It looks like a lot of information at first, but once you know what each part means, the label tells you a surprising amount about what is in the bag.
+
+### Origin
+
+Origin used to be the main way to tell coffees apart, and you will still see a lot of guides with a map of flavors by country: Ethiopia and Kenya are bright, fruity, and floral; Central America and Colombia are balanced and sweet; Brazil is nutty and chocolatey with low acidity; Indonesia is earthy and full-bodied. This is not wrong, but it is much less relevant than it used to be. Producers everywhere now experiment with varieties and processes that used to belong to a specific region. Gesha, originally from Ethiopia, is now grown in Panama, Colombia, and even China. Brazil and Central America produce fruity naturals, and Colombia is one of the leaders in experimental fermentation. A natural Gesha from Colombia might have more in common with an Ethiopian coffee than with a classic washed Colombian.
+
+So rather than picking by country, I suggest looking at the whole label --- especially the variety, the process, and the tasting notes. Origin still tells you something, particularly for classic washed coffees from traditional producers, and it is a nice part of the story behind each cup. But it no longer decides the flavor the way it used to.
+
+### Variety
+
+Coffee, like apples or grapes, comes in many varieties. Almost all specialty coffee is *Arabica* (*Coffea arabica*), as opposed to *Robusta* (*Coffea canephora*), which is more bitter and mostly used for instant coffee and blends. Within Arabica, there are many varieties: Typica and Bourbon are old varieties that many others descend from, Caturra and Catuai are common in Latin America, SL28 and SL34 are classic Kenyan varieties, and Ethiopian coffees are often just labeled *heirloom* or *landrace*, as they come from a mix of local varieties that are hard to tell apart. The most famous (and expensive) is probably Gesha<Sidenote id="gesha">Also spelled *Geisha*. The name comes from the Gori Gesha forest in Ethiopia, where it was collected, not from the Japanese word. It became famous after a Gesha from Hacienda La Esmeralda in Panama won competitions in the mid-2000s with record prices.</Sidenote>, known for its intensely floral, tea-like cup. As a beginner, you don't need to care too much about varieties, but it is fun to notice once you start comparing coffees.
+
+### Process
+
+Processing is how the coffee seed (the bean) is taken out of the coffee cherry and dried, and it has a huge effect on the taste --- sometimes even bigger than origin.
+
+- **Washed** (or *wet-processed*): the fruit is removed before drying, and the beans are fermented in water to remove the sticky layer of fruit (mucilage). This gives a clean, bright cup that shows the character of the origin and variety most clearly.
+- **Natural** (or *dry-processed*): the whole cherry is dried with the bean inside, and the fruit is removed afterwards. The bean takes on a lot of the fruit's sweetness, giving a fruity, heavy, sometimes winey cup, with notes like blueberry or strawberry.
+- **Honey**: somewhere in between, where the skin is removed but some of the sticky mucilage is left on while drying. The more mucilage is left, the closer it gets to a natural (often labeled *white*, *yellow*, *red*, and *black* honey). It has nothing to do with actual honey, but the cups are often sweet and round.
+- **Experimental processes**: anaerobic fermentation, carbonic maceration, and *infused* coffees, where fruit or other flavors are added during fermentation. These can be very fun and intense, but also divisive, and some people consider the infused ones closer to flavored coffee. Try them once you know what the classic processes taste like, but in general, I would not recommend them if you want coffee that tastes like *coffee*.
+
+If you want a clean cup to learn with, start with washed coffees. If you want something that tastes obviously different from the coffee you are used to, try a natural Ethiopian. Starting with a natural can actually be a good idea, as its intense, fruity fragrance makes the difference from everyday coffee very obvious.
+
+### Roast level
+
+For pour-over, look for light to medium roasts. Darker roasts bring out roasty, bitter, smoky flavors, which come from the roasting itself rather than the bean, and tend to cover up what makes each coffee unique. Many specialty roasters label their coffees as roasted for *filter* or for *espresso*; filter roasts are usually lighter and are what you want for pour-over. Light roasts are harder to extract, though, which is why they are often brewed with hotter water and a finer grind, as I will explain later.
+
+### Roast date
+
+Always check the roast date, and buy coffee with a roast date written on the bag (not just a *best before* date). Coffee is best not right after roasting, but after resting for a while, as the beans release carbon dioxide from roasting, which gets in the way of extraction. For pour-over, coffee usually tastes best from about one week to a month or so after roasting, though light roasts often need a longer rest. Ultra-light roasts can even need up to 8 weeks of rest to taste their best. Buy in amounts you can finish within a few weeks, and store the beans in an airtight container away from light and heat.
+
+### Tasting notes
+
+Most bags list tasting notes, like *peach, jasmine, black tea*. These are not added flavors, but descriptions of what the roaster tastes in the coffee. Don't worry if you can't taste them at first --- it takes practice, and the notes are more of a general direction than an exact description of how the coffee is supposed to taste. They are still very useful for picking a coffee: *chocolate, nuts, caramel* means a familiar, comforting cup, like the coffee commonly served around the world, while *berries, citrus, florals* means a brighter and more acidic one. Different fruits usually point to different kinds of acidity. Citrus, like lemon or orange, suggests a sharp, zesty acidity. Stone fruit, like peach or apricot, is a big category that usually means a softer, juicier acidity with a lot of sweetness. Berries often suggest a jammy, sometimes winey cup, which is common in naturals, while apple or grape suggest a crisp acidity.
+
+### Price
+
+Specialty coffee is more expensive than supermarket coffee, but for home brewing, the cost per cup is still much cheaper than buying from a café. A typical bag of 200--250 g makes about 10--15 cups, as a single brew usually uses around 16--20 g of coffee. Rare varieties like Gesha or competition lots can get very pricey, so start with the reasonably priced coffees first --- they are often the best value, and the differences only really show once you have some experience. Around $20--25 for a 200--250 g bag is a reasonable price for premium coffee.
 
 ## Now, how to brew?
 
+Modern pour-over recipes are written as a schedule: how much water you pour, and by what time. You start the timer on your scale when you start the first pour, and pour until the scale reads the target weight for that step. The first pour is the *bloom*: a small amount of water, usually two to three times the weight of the coffee, that wets all the grounds and lets the carbon dioxide from roasting escape before the real extraction starts. You will see the coffee bed puff up and bubble --- the fresher the coffee, the more it blooms. After that, you pour the rest of the water in several pours, letting the water level drop a bit between each.
+
+### My go-to: 6-8-8-8
+
+My everyday recipe is what I call 6-8-8-8: a 60 g bloom, followed by three pours of 80 g each, for 300 g of water in total. I think I first came across it from Lull Coffee. I use about 20 g of coffee for this, which is a ratio of 1:15. Each pour starts 30 seconds after the previous one:
+
+**Coffee** 20 g · **Water** 300 g (1:15) · **Grind** Comandante C40, about 22--25 clicks · **Temperature** about 93°C for light to medium roasts
+
+<div class="booktabs">
+
+| Time | Pour | Total on the scale |
+| ---- | ---- | ------------------ |
+| 0:00 | 60 g (bloom) | 60 g |
+| 0:30 | 80 g | 140 g |
+| 1:00 | 80 g | 220 g |
+| 1:30 | 80 g | 300 g |
+
+</div>
+
+Then you let the water drain through the coffee bed (the *drawdown*), which should finish around 2:30--3:00. The intervals don't have to be exactly 30 seconds: you can stretch them up to 40 seconds (pouring at 0:00, 0:40, 1:20, and 2:00), which gives the coffee more contact time and a slightly stronger, heavier cup. Shorter intervals keep the water level high and the cup lighter and cleaner.
+
+### Tetsu Kasuya's 4:6 method
+
+Another recipe I like is the 4:6 method by Tetsu Kasuya, who won the World Brewers Cup in 2016 with it. It uses 20 g of coffee and 300 g of water, split into five equal pours of 60 g, every 45 seconds:
+
+**Coffee** 20 g · **Water** 300 g (1:15) · **Grind** coarse, Comandante C40, about 28--30 clicks · **Temperature** about 92°C for light to medium roasts
+
+<div class="booktabs">
+
+| Time | Pour | Total on the scale |
+| ---- | ---- | ------------------ |
+| 0:00 | 60 g | 60 g |
+| 0:45 | 60 g | 120 g |
+| 1:30 | 60 g | 180 g |
+| 2:15 | 60 g | 240 g |
+| 3:00 | 60 g | 300 g |
+
+</div>
+
+The drawdown should finish around 3:30. What makes this recipe interesting is the idea behind its name. The first 40% of the water (the first two pours, 120 g) controls the balance between sweetness and acidity, and the remaining 60% (the last three pours, 180 g) controls the strength. If you want a sweeter cup, make the first pour smaller and the second one bigger (for example, 50 g and then 70 g); for a brighter, more acidic cup, do the opposite. If you want a stronger cup, split the last 60% into more pours; for a lighter one, into fewer (for example, two pours of 90 g). This makes it a great recipe for learning how each part of the brew changes the cup.
+
+### Grind size and temperature
+
+The pouring schedule is only half of a recipe: grind size and water temperature are just as important, and the same schedule can taste completely different if either is off. For 6-8-8-8, a normal pour-over (medium-fine) grind with water at around 93°C works well for light to medium roasts. The 4:6 method was originally designed with a coarser grind, since the many pours and longer time already give the coffee plenty of contact with the water.
+
+In general, lighter roasts are harder to extract and want hotter water (92--96°C), while darker roasts extract easily and turn bitter quickly, so lowering the temperature helps: around 88°C for medium-dark roasts, and down to 85°C for dark roasts. Grind size works the same way: a finer grind extracts more and drains slower, while a coarser grind extracts less and drains faster. If your coffee tastes sour, thin, or empty, try grinding finer or brewing hotter. If it tastes bitter, harsh, or dry, try grinding coarser or brewing cooler. Change one thing at a time, so you know what made the difference.
+
 ## Recommended resources
 
+### Roasters in the U.S.
+
+If you don't have a good local café to buy beans from, here are some roasters I like that ship within the U.S. Most of them roast on a weekly schedule and sell out of their limited coffees quickly, so it is worth checking back often or signing up for their newsletters.
+
+- **[SEY](https://www.seycoffee.com/)** (Brooklyn, NY): one of the best-known names for very light, clean, and transparent roasts. A great place to taste what light-roast filter coffee can be, especially their Kenyan and Ethiopian coffees.
+- **[Onyx Coffee Lab](https://onyxcoffeelab.com/)** (Rogers, AR): a large and well-known specialty roaster with a wide range, from approachable blends to rare lots. Easy to find and a good place to start.
+- **[Flower Child](https://flowerchildcoffee.com/)** (Oakland, CA): a small roaster that releases limited, seasonal coffees, with a lot of excellent and rare lots.
+- **[Kumquat Coffee](https://www.kumquatcoffee.com/)** (Los Angeles, CA): a multi-roaster café that brings in beans from roasters in Korea, Japan, and Europe, which are otherwise hard to get in the U.S.
+- **[Loquat Coffee](https://www.loquatcoffee.com/)** (Los Angeles, CA): Kumquat's sister shop, which roasts its own coffee in house, from classic washed coffees to experimental processes.
+- **[Hydrangea](https://hydrangea.coffee/)** (Berkeley, CA): a small roaster focused on light, fruit-forward coffees, with a lot of modern and experimental processes.
+
+### YouTube
+
+- **[James Hoffmann](https://www.youtube.com/@jameshoffmann)**: probably the best-known coffee YouTuber, and the 2007 World Barista Champion. His videos cover pretty much everything, from equipment reviews to brewing techniques. His *Ultimate V60 Technique* video is a great place to start if you use a V60.
+- **[The Coffee Chronicler](https://www.youtube.com/@coffeechronicler)**: a channel by Asser Christensen, a licensed Q Arabica Grader. His videos go deeper into the coffee itself --- tasting, processing, and what makes a coffee great --- and he also writes about coffee on [his website](https://coffeechronicler.com/).
+
 ## Alternatives
+
+### AeroPress
+
+{/* TODO: add aeropress.jpg to src/assets/img/pourover-coffee-guide/, then uncomment
+Put <MarginFigure id="aeropress" src="pourover-coffee-guide/aeropress.jpg" caption="An AeroPress" /> right after "the [AeroPress](https://aeropress.com/)" below.
+*/}
+
+If you want something simpler than pour-over, the [AeroPress](https://aeropress.com/) is a great choice. It is a plastic tube with a plunger: you steep the coffee in the tube, then press it through a small paper filter with air pressure. It is cheap, very hard to break, easy to clean (you just push the puck of grounds out into the bin), and small enough to take on a trip. It is also very versatile: depending on the grind size, the amount of coffee, and how long you steep, you can make anything from something close to a clean pour-over to a strong, concentrated, espresso-like shot that you can dilute or add milk to. It is also much more forgiving than pour-over, since you don't need a gooseneck kettle or a careful pouring technique.
+
+There are countless AeroPress recipes, and there is even a [World AeroPress Championship](https://worldaeropresschampionship.com/) where competitors bring their own. One I find interesting is James Hoffmann's *Ultimate AeroPress Technique*, which goes against a lot of the usual advice: it uses only 11 g of finely ground coffee and 200 g of water just off the boil, with no stirring and no pressing hard.
+
+1. Put the AeroPress in the normal (upright) position on your cup, with a paper filter in the cap. You don't need to rinse the filter.
+2. Add 11 g of coffee, ground fine, and pour in 200 g of water right off the boil.
+3. Put the plunger on top, just about 1 cm in, to make a seal so that the coffee doesn't drip through.
+4. Wait 2 minutes.
+5. Holding everything together, give it a gentle swirl.
+6. Wait another 30 seconds, then press gently all the way down, which should take about 30 seconds.
+
+The result is surprisingly clean and sweet for an immersion brew, and it is a very easy recipe to repeat every day.
+

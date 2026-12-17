@@ -5,6 +5,7 @@ import { rehypeWrapLoosePhrasing, remarkGroupFigures, remarkJekyllTags } from ".
 import remarkMath from "remark-math";
 import remarkSmartypants from "remark-smartypants";
 import rehypeMathjax from "rehype-mathjax";
+import { rehypeDollar } from "./rehype-dollar.mjs";
 
 export default defineConfig({
   site: "https://zeugnis04.github.io",
@@ -21,7 +22,7 @@ export default defineConfig({
         remarkJekyllTags,
         remarkGroupFigures,
       ],
-      rehypePlugins: [rehypeWrapLoosePhrasing, rehypeMathjax],
+      rehypePlugins: [rehypeWrapLoosePhrasing, rehypeMathjax, rehypeDollar],
     }),
     shikiConfig: {
       theme: "github-light",

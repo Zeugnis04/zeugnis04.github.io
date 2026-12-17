@@ -16,8 +16,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 ---
-<PostLayout frontmatter={{ ...entry.data, date: entry.data.date ?? new Date('1970-01-01') }}>
+<PostLayout frontmatter={{ ...entry.data, date: entry.data.date ?? new Date('1970-01-01') }} headings={headings}>
   <Content />
 </PostLayout>

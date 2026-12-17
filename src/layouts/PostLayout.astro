@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Lightbox from "@/components/Lightbox.astro";
+import TableOfContents from "@/components/TableOfContents.astro";
+import type { MarkdownHeading } from "astro";
 // import Comments from "@/components/Comments.astro";
 
 type Props = {
@@ -14,13 +16,15 @@ type Props = {
     full_width?: boolean;
     korean?: boolean;
     lightbox?: boolean;
+    toc?: boolean;
     hidden?: boolean;
     cover?: string;
     excerpt?: string;
   };
+  headings?: MarkdownHeading[];
 };
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
 const date = new Date(frontmatter.date);
 const formattedDate = date.toLocaleDateString("en-US", {
   year: "numeric",
@@ -43,6 +47,7 @@ const tags = frontmatter.tags ?? [];
   <h1>{frontmatter.title}</h1>
   {frontmatter.subtitle && <p class="subtitle">{frontmatter.subtitle}</p>}
   <p class="byline">Zeugnis — {formattedDate}</p>
+  {frontmatter.toc && <TableOfContents headings={headings} />}
 
   <slot />
 

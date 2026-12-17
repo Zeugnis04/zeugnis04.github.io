@@ -46,9 +46,10 @@ $minion-accent-dark: #e07a70;
 }
 
 /* Reusable minimal (booktabs-style) phonology / IPA chart.
- * Wrap any plain <table> in <div class="ipa-chart">. Data cells render
+ * Wrap any plain <table> in <div class="ipa-chart"> (or <div class="booktabs">
+ * for non-IPA tables, e.g. Markdown tables in MDX). Data cells render
  * in Minion 3; only horizontal rules are drawn. */
-.ipa-chart {
+.ipa-chart, .booktabs {
     overflow-x: auto;
     table {
         width: auto;
@@ -536,4 +537,9 @@ blockquote.fancy p {
   margin: 0.45rem 0 0;
   line-height: 1.5;
   font-style: italic;
+}
+
+/* Single-stroke dollar sign (Caslon's has two strokes); see rehype-dollar.mjs. */
+.dollar {
+    font-family: minion-3, et-book, serif;
 }
