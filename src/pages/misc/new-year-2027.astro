@@ -1,0 +1,1134 @@
+---
+import "@/styles/site.scss";
+
+/* One entry per language. `vertical` sets the portrait cover and the message
+   in vertical-rl, and moves the hinge to the right edge so the card opens the
+   way a vertically set book does.  */
+type Card = {
+  code: string;
+  lang: string;
+  label: string;
+  vertical: boolean;
+  title: string; // landscape face + portrait cover
+  sub: string; // year line under the title
+  zodiac: string; // caption under the seal
+  heading: string;
+  body: string[];
+  sign: string;
+};
+
+const cards: Card[] = [
+  {
+    code: "en",
+    lang: "en",
+    label: "English",
+    vertical: false,
+    title: "Happy New Year",
+    sub: "2027",
+    zodiac: "Year of the Sheep",
+    heading: "Season’s Greetings",
+    body: [
+      "Thanks to all the help you gave me over the past year, I was able to bring 2026 to a safe and peaceful close. I am especially grateful to everyone who gave me such strength as I made a new start in a new place.",
+      "With the hope that 2027 brings a little more kindness to us all, and a world where we live together in peace and care for one another, I send you my New Year’s greetings. Thank you, always.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "ko",
+    lang: "ko",
+    label: "한국어",
+    vertical: true,
+    title: "근하신년",
+    sub: "2027 정미년",
+    zodiac: "정미년",
+    heading: "새해 복 많이 받으세요",
+    body: [
+      "지난 한 해 간 베풀어주신 도움 덕에 무탈히 병오년을 마무리 하였습니다. 새로운 곳에서 새로운 출발을 하는 저에게 큰 힘이 되어주신 모든 분들께 특히 더욱 더 감사드립니다.",
+      "정미년 다음 해는 모두에게 조금 더 따뜻한 해로 되기를 바라며, 새해 인사 말씀 올립니다. 항상 감사드립니다.",
+    ],
+    sign: "권영빈",
+  },
+  {
+    code: "ja",
+    lang: "ja",
+    label: "日本語",
+    vertical: true,
+    title: "謹賀新年",
+    sub: "二〇二七年 元旦",
+    zodiac: "丁未",
+    heading: "あけましておめでとうございます",
+    body: [
+      "旧年中は皆様より賜りましたお力添えのおかげで、二〇二六年を無事に締めくくることができました。新たな地で新たな一歩を踏み出した私に、大きな支えとなってくださった皆様には、ひときわ深く感謝申し上げます。",
+      "二〇二七年が皆様にとって少しでも温かな一年となりますよう願いつつ、新年のご挨拶を申し上げます。いつも本当にありがとうございます。",
+    ],
+    sign: "權榮彬",
+  },
+  {
+    code: "zh-Hans",
+    lang: "zh-Hans",
+    label: "简体中文",
+    vertical: false,
+    title: "新年快乐",
+    sub: "2027年",
+    zodiac: "丁未年",
+    heading: "恭贺新禧",
+    body: [
+      "承蒙各位过去一年的关照与帮助，我得以平安顺遂地走过了2026年。在我于新的地方重新出发之际，给予我莫大力量的各位，我更要致以格外深切的谢意。",
+      "愿2027年能成为对大家都更温暖一些的一年，谨此致以新年的问候。一直以来，衷心感谢。",
+    ],
+    sign: "權榮彬",
+  },
+  {
+    code: "zh-Hant",
+    lang: "zh-Hant-TW",
+    label: "繁體中文",
+    vertical: true,
+    title: "恭賀新禧",
+    sub: "二〇二七年",
+    zodiac: "丁未年",
+    heading: "新年快樂",
+    body: [
+      "承蒙各位過去一年的關照與幫助，我得以平安順遂地走過了二〇二六年。在我於新的地方重新出發之際，給予我莫大力量的各位，我更要致上格外深切的謝意。",
+      "願二〇二七年能成為對大家都更溫暖一些的一年，謹此致上新年的問候。一直以來，衷心感謝。",
+    ],
+    sign: "權榮彬",
+  },
+  {
+    code: "el",
+    lang: "el",
+    label: "Ελληνικά",
+    vertical: false,
+    title: "Καλή Χρονιά",
+    sub: "2027",
+    zodiac: "Χρονιά του Προβάτου",
+    heading: "Χρόνια Πολλά",
+    body: [
+      "Χάρη στη βοήθεια που μου προσφέρατε την περασμένη χρονιά, έκλεισα το 2026 ήσυχα και χωρίς αναποδιές. Ευχαριστώ ιδιαιτέρως όλους όσοι μου στάθηκαν μεγάλο στήριγμα καθώς έκανα ένα νέο ξεκίνημα σε έναν νέο τόπο.",
+      "Με την ελπίδα το 2027 να φέρει σε όλους μας λίγη περισσότερη καλοσύνη, και έναν κόσμο όπου ζούμε αρμονικά και νοιαζόμαστε ο ένας για τον άλλον, σας στέλνω τις ευχές μου για τον νέο χρόνο. Σας ευχαριστώ πάντα.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "fr",
+    lang: "fr",
+    label: "Français",
+    vertical: false,
+    title: "Bonne année",
+    sub: "2027",
+    zodiac: "Année du Mouton",
+    heading: "Meilleurs vœux",
+    body: [
+      "Grâce à toute l’aide que vous m’avez apportée au cours de l’année écoulée, j’ai pu clore 2026 sereinement et sans encombre. Je remercie tout particulièrement celles et ceux qui ont été pour moi un si grand soutien alors que je prenais un nouveau départ dans un nouvel endroit.",
+      "En espérant que 2027 nous apporte à tous un peu plus de bienveillance, et un monde où nous vivons ensemble en paix, attentifs les uns aux autres, je vous adresse mes meilleurs vœux pour la nouvelle année. Encore et toujours merci.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "de",
+    lang: "de",
+    label: "Deutsch",
+    vertical: false,
+    title: "Frohes neues Jahr",
+    sub: "2027",
+    zodiac: "Jahr des Schafes",
+    heading: "Herzliche Neujahrsgrüße",
+    body: [
+      "Dank all der Hilfe, die Sie mir im vergangenen Jahr geschenkt haben, konnte ich das Jahr 2026 wohlbehalten und in Frieden abschließen. Ganz besonders danke ich allen, die mir bei meinem Neuanfang an einem neuen Ort so viel Kraft gegeben haben.",
+      "In der Hoffnung, dass 2027 uns allen ein wenig mehr Güte schenkt – und eine Welt, in der wir friedlich zusammenleben und füreinander da sind –, sende ich Ihnen meine herzlichen Grüße zum neuen Jahr. Mit stets herzlichem Dank.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "nl",
+    lang: "nl",
+    label: "Nederlands",
+    vertical: false,
+    title: "Gelukkig nieuwjaar",
+    sub: "2027",
+    zodiac: "Jaar van het Schaap",
+    heading: "Beste wensen",
+    body: [
+      "Dankzij alle hulp die u mij het afgelopen jaar hebt geboden, heb ik 2026 rustig en zonder tegenslag kunnen afsluiten. Bijzonder dankbaar ben ik iedereen die mij zo veel kracht heeft gegeven toen ik op een nieuwe plek een nieuwe start maakte.",
+      "In de hoop dat 2027 ons allen wat meer vriendelijkheid brengt, en een wereld waarin we in vrede samenleven en naar elkaar omkijken, stuur ik u mijn beste wensen voor het nieuwe jaar. Met blijvende dank.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "hi",
+    lang: "hi",
+    label: "हिन्दी",
+    vertical: false,
+    title: "नववर्ष की शुभकामनाएँ",
+    sub: "2027",
+    zodiac: "भेड़ का वर्ष",
+    heading: "हार्दिक शुभकामनाएँ",
+    body: [
+      "बीते वर्ष में आपसे मिली सहायता के कारण 2026 सकुशल और शांतिपूर्वक पूरा हुआ। नई जगह पर नई शुरुआत करते समय जिन सभी ने मुझे इतना संबल दिया, उनका मैं विशेष रूप से आभारी हूँ।",
+      "इस आशा के साथ कि 2027 हम सभी के जीवन में थोड़ी और करुणा लाए, और एक ऐसी दुनिया बने जहाँ हम शांति से साथ रहें और एक-दूसरे का ध्यान रखें, मेरी ओर से नववर्ष की हार्दिक शुभकामनाएँ स्वीकार करें। सदा आभार सहित।",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+];
+
+// Text runs for vertical setting. Western digit runs are marked to stand
+// upright (they lie on their side under `text-orientation: mixed`). In Korean,
+// . and , are marked so they can be set in Samhwa's own vertical forms, as on
+// the Samhwa showcase. Kanji-numeral years (二〇二六年) are kept on one column.
+type Seg = { t: string; cls?: string };
+const segs = (text: string, c: Card): Seg[] => {
+  if (!c.vertical) return [{ t: text }];
+  return text
+    .split(/(\d+|[.,]|[〇一二三四五六七八九]{4}年)/)
+    .filter(Boolean)
+    .map((t): Seg => {
+      // Korean keeps Western digits sideways (the `mixed` default): 2027
+      // reads as one rotated group there, not four stacked digits.
+      if (/^\d+$/.test(t)) return c.code === "ko" ? { t } : { t, cls: "num" };
+      if (/^[〇一二三四五六七八九]{4}年$/.test(t)) return { t, cls: "year" };
+      if (c.code === "ko" && /^[.,]$/.test(t)) return { t, cls: "kp" };
+      return { t };
+    });
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>年賀状 2027</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+    <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+    <!-- Noto Serif TC for the Traditional Chinese card: the Taiwan cut, whose
+         punctuation sits centred in the em box (Taiwanese style) rather than
+         in the corner, horizontally and in vertical setting alike. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" />
+    <!-- Same kit as BaseLayout. Every language's card is in the static HTML
+         (only the chosen one is shown), so the kit's subsetter sees all the
+         CJK text up front rather than text injected after load. -->
+    <script is:inline>
+      (function(d) {
+        var config = { kitId: "baf3roc", scriptTimeout: 10000, async: true };
+        var h = d.documentElement;
+        var t = setTimeout(function() {
+          h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+        }, config.scriptTimeout);
+        var tk = d.createElement("script");
+        var f = false;
+        var s = d.getElementsByTagName("script")[0];
+        h.className += " wf-loading";
+        tk.src = "https://use.typekit.net/" + config.kitId + ".js";
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function() {
+          var a = this.readyState;
+          if (f || (a && a != "complete" && a != "loaded")) return;
+          f = true;
+          clearTimeout(t);
+          try { Typekit.load(config); } catch (e) {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+    </script>
+  </head>
+  <body class="nenga-page">
+    <main class="nenga-main">
+      <section class="picker" id="picker" aria-labelledby="picker-title">
+        <p class="picker-year" id="picker-title">2027</p>
+        <ul class="picker-list">
+          {cards.map((c) => (
+            <li>
+              <button type="button" class="picker-btn" data-pick={c.code} lang={c.lang}>
+                {c.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="stage" id="stage" hidden>
+        {cards.map((c) => (
+          <div
+            class:list={["nenga", c.vertical && "is-vertical", `lang-${c.code}`]}
+            data-card={c.code}
+            lang={c.lang}
+            hidden
+          >
+            <div class="enter">
+              <div class="shift">
+                <div class="rot">
+                  <div class="card">
+                    {/* Inside page under the cover: the message. */}
+                    <div class="panel base">
+                      <div class="message">
+                        <h2 class="msg-heading">{segs(c.heading, c).map((x) => (x.cls ? <span class={x.cls}>{x.t}</span> : x.t))}</h2>
+                        {c.body.map((p) => (
+                          <p class="msg-body">{segs(p, c).map((x) => (x.cls ? <span class={x.cls}>{x.t}</span> : x.t))}</p>
+                        ))}
+                        <p class="msg-sign">{segs(c.sign, c).map((x) => (x.cls ? <span class={x.cls}>{x.t}</span> : x.t))}</p>
+                      </div>
+                    </div>
+
+                    <div class="cover">
+                      {/* Outside of the cover. */}
+                      <div class="panel cover-front">
+                        {/* Shown while the card lies landscape; counter-rotated
+                            so it reads upright until the card turns. */}
+                        <div class="face-land" aria-hidden="true">
+                          <div class="frame"></div>
+                          <span class="sun"></span>
+                          <p class="land-title">{c.title}</p>
+                          <p class="land-sub">{c.sub}</p>
+                          <div class="waves"></div>
+                        </div>
+                        <div class="face-port">
+                          <div class="frame"></div>
+                          <span class="sun"></span>
+                          <h1 class="port-title">{c.title}</h1>
+                          <p class="port-sub">{segs(c.sub, c).map((x) => (x.cls ? <span class={x.cls}>{x.t}</span> : x.t))}</p>
+                        </div>
+                      </div>
+                      {/* Inside of the cover: the ornament page. */}
+                      <div class="panel cover-back">
+                        <div class="waves full"></div>
+                        <div class="seal" aria-hidden="true">未</div>
+                        <p class="zodiac">{c.zodiac}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Small screens show one page at a time; these show which, and switch. */}
+      <div class="pager" id="pager" hidden>
+        <button type="button" data-side="left" aria-label="Left page"></button>
+        <button type="button" data-side="right" aria-label="Right page"></button>
+      </div>
+
+      <nav class="controls" id="controls" hidden>
+        {/* Small screens only: the buttons fold away behind this. */}
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">⋯</button>
+        <button type="button" id="replay">↺</button>
+        <button type="button" id="change">Language</button>
+        <a href="/">Home</a>
+      </nav>
+    </main>
+
+    <script>
+      const picker = document.getElementById("picker")!;
+      const stage = document.getElementById("stage")!;
+      const controls = document.getElementById("controls")!;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Same condition as the one-page-at-a-time media query in the CSS.
+      const narrow = window.matchMedia("(max-width: 640px), (max-aspect-ratio: 2/3)");
+      const pager = document.getElementById("pager")!;
+      const dots = Array.from(pager.querySelectorAll<HTMLButtonElement>("button"));
+
+      // Hold times between the steps, in ms. The transitions themselves are
+      // in the CSS; each value here is the previous transition's length plus
+      // a pause to look at the result.
+      const steps: [string, number][] = reduced
+        ? [["is-in", 0], ["is-upright", 300], ["is-open", 300], ["is-revealed", 300]]
+        : [["is-in", 0], ["is-upright", 2000], ["is-open", 1700], ["is-revealed", 1500]];
+
+      const REVEAL_MS = 1100; // the message's ease-in, as in the CSS
+
+      let timers: number[] = [];
+      let current: HTMLElement | null = null;
+
+
+      function clear() {
+        timers.forEach(clearTimeout);
+        timers = [];
+      }
+
+      function play(code: string) {
+        const card = stage.querySelector<HTMLElement>(`[data-card="${code}"]`);
+        if (!card) return;
+        clear();
+        current?.setAttribute("hidden", "");
+        current = card;
+
+        picker.hidden = true;
+        controls.hidden = true;
+        controls.classList.remove("is-shown");
+        setMenu(false);
+        stage.hidden = false;
+        card.hidden = false;
+        document.documentElement.lang = card.lang;
+
+        // Snap back to the closed, landscape state without animating there.
+        card.classList.add("no-anim");
+        card.classList.remove(...steps.map(([c]) => c), "show-other");
+        pager.hidden = true;
+        void card.offsetWidth;
+        card.classList.remove("no-anim");
+
+        const url = new URL(location.href);
+        url.searchParams.set("lang", code);
+        history.replaceState(null, "", url);
+
+        let t = 60; // let the reset paint before the first transition
+        for (const [cls, wait] of steps) {
+          t += wait;
+          timers.push(
+            window.setTimeout(() => {
+              card.classList.add(cls);
+              if (cls === "is-open") {
+                pager.hidden = false;
+                updatePager();
+              }
+            }, t),
+          );
+        }
+        timers.push(
+          window.setTimeout(() => {
+            controls.hidden = false;
+            requestAnimationFrame(() => controls.classList.add("is-shown"));
+          }, t + (reduced ? 0 : REVEAL_MS) + 200),
+        );
+      }
+
+      // One page at a time on small screens. Horizontal cards open with the
+      // cover to the left, so the left page is the seal and the right one
+      // the message; vertical cards are the mirror image.
+      function leftIsSeal(card: HTMLElement) {
+        return !card.classList.contains("is-vertical");
+      }
+      function showSide(side: "left" | "right") {
+        if (!current || !current.classList.contains("is-open")) return;
+        const seal = (side === "left") === leftIsSeal(current);
+        current.classList.toggle("show-other", seal);
+        updatePager();
+      }
+      function updatePager() {
+        if (!current) return;
+        const seal = current.classList.contains("show-other");
+        const leftActive = seal === leftIsSeal(current);
+        dots[0].classList.toggle("is-active", leftActive);
+        dots[1].classList.toggle("is-active", !leftActive);
+      }
+      function toggleSide() {
+        if (!current) return;
+        const leftActive = current.classList.contains("show-other") === leftIsSeal(current);
+        showSide(leftActive ? "right" : "left");
+      }
+
+      let start: { x: number; y: number } | null = null;
+      stage.addEventListener("pointerdown", (e) => {
+        start = { x: e.clientX, y: e.clientY };
+      });
+      stage.addEventListener("pointerup", (e) => {
+        if (!start || !narrow.matches) return;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        start = null;
+        // With the menu out, a touch on the card just puts it away.
+        if (controls.classList.contains("menu-open")) {
+          setMenu(false);
+          return;
+        }
+        if (Math.abs(dx) < 12 && Math.abs(dy) < 12) toggleSide(); // tap
+        else if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          // Finger moving right pulls the left page into view, and vice versa.
+          showSide(dx > 0 ? "left" : "right");
+        }
+      });
+      pager.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-side]");
+        if (btn) showSide(btn.dataset.side as "left" | "right");
+      });
+
+      function backToPicker() {
+        clear();
+        pager.hidden = true;
+        current?.setAttribute("hidden", "");
+        current = null;
+        stage.hidden = true;
+        controls.hidden = true;
+        picker.hidden = false;
+        document.documentElement.lang = "en";
+        const url = new URL(location.href);
+        url.searchParams.delete("lang");
+        history.replaceState(null, "", url);
+      }
+
+      picker.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-pick]");
+        if (btn) play(btn.dataset.pick!);
+      });
+      document.getElementById("replay")!.addEventListener("click", () => {
+        if (current) play(current.dataset.card!);
+      });
+      document.getElementById("change")!.addEventListener("click", backToPicker);
+
+      const menuToggle = document.getElementById("menu-toggle")!;
+      function setMenu(open: boolean) {
+        controls.classList.toggle("menu-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      }
+      menuToggle.addEventListener("click", () => setMenu(!controls.classList.contains("menu-open")));
+
+      const initial = new URLSearchParams(location.search).get("lang");
+      if (initial && stage.querySelector(`[data-card="${initial}"]`)) play(initial);
+    </script>
+  </body>
+</html>
+
+<style>
+  /* Unrestricted Samhwa / Kangsan, for Korean vertical setting. The site's
+     faces are clipped to Hangul by unicode-range, which sends every mark of
+     punctuation to a fallback that has no vertical forms. Same files as the
+     site faces, so no extra download. */
+  @font-face {
+    font-family: "OnulSamhwaFull";
+    src: url("/fonts/Samhwa/typeface-2d6c81e0.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "OnulSamhwaFull";
+    src: url("/fonts/Kangsan/typeface-67512e15.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  /* ---------- palette & sizing ---------- */
+  .nenga-page {
+    --paper: #fbf8f1;
+    --desk: #ece6d9;
+    --ink: #000; /* all plain text is black; only headings and the year are red */
+    --vermilion: #c8352b;
+    --gold: #b8955a;
+    --gold-soft: rgba(184, 149, 90, 0.35);
+
+    /* A hagaki is 100 × 148 mm; one panel keeps that ratio. The open spread
+       is two panels wide and the landscape card is one panel tall wide, so
+       --w is the largest panel for which all three fit the viewport. */
+    --w: min(47vw, 56dvh, 520px);
+    --h: calc(var(--w) * 1.48);
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 40%, #f6f2e9 0%, var(--desk) 75%);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .nenga-main {
+    position: relative;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ---------- language picker ---------- */
+  .picker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.5rem; /* between the year and the buttons */
+    animation: fade-up 0.8s ease both;
+  }
+  .picker[hidden] { display: none; }
+
+  .picker-year {
+    font-family: adobe-caslon-pro, et-book, serif;
+    font-size: 3.2rem !important;
+    line-height: 1;
+    text-align: center !important; /* the site left-aligns every p below 1140px */
+    color: var(--vermilion);
+  }
+
+  /* The picker is a <section>, so the site's `section > ul` rule would give
+     the list 50% width and 5% start padding. */
+  .picker-list {
+    list-style: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 9rem);
+    gap: 0.8rem;
+  }
+  .picker-list li { margin: 0; padding: 0; line-height: 1; }
+
+  /* Fixed boxes: each script's fallback face brings its own line height, so
+     the box is sized explicitly and the label centred in it. */
+  .picker-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 9rem;
+    height: 3.4rem;
+    padding: 0;
+    font-size: 1.15rem;
+    line-height: normal;
+    font-family: adobe-caslon-pro, et-book, minion-3, "OnulSamhwa", fot-tsukuaoldmin-pr6n,
+      "source-han-serif-sc", serif;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  /* Minion 3's Greek is drawn smaller than Caslon's Latin at the same size. */
+  .picker-btn:lang(el) { font-family: minion-3, serif; font-size: 1.3rem; }
+  .picker-btn:lang(hi) { font-family: linotype-devanagari, serif; font-size: 1.3rem; }
+  /* Adobe Caslon's ascent/descent sit its glyphs high in a centred line box. */
+  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl)) { padding-top: 0.2em; }
+  .picker-btn:hover,
+  .picker-btn:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--vermilion);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    outline: none;
+  }
+
+  @media (max-width: 52rem) {
+    .picker-list { grid-template-columns: repeat(2, 9rem); }
+  }
+
+  /* ---------- stage & the card's wrappers ----------
+     .enter   fades the card in
+     .shift   slides the spread so it is centred once open
+     .rot     the 90° turn
+     .card    3D context for the cover's flip */
+  .stage { display: contents; }
+  .stage[hidden], .nenga[hidden] { display: none; }
+
+  .nenga {
+    --dir: 1; /* 1: hinge on the left edge; -1: hinge on the right */
+    display: grid;
+    place-items: center;
+  }
+  .nenga.is-vertical { --dir: -1; }
+
+  .enter {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .is-in .enter { opacity: 1; transform: none; }
+
+  .shift { transition: transform 1.3s cubic-bezier(0.45, 0, 0.2, 1); }
+  .is-open .shift { transform: translateX(calc(var(--w) / 2 * var(--dir))); }
+
+  /* The card is portrait-sized throughout; it starts turned 90° clockwise so
+     it reads as landscape, and going back to 0 is the counter-clockwise turn. */
+  .rot {
+    transform: rotate(90deg) scale(var(--land-scale, 1));
+    transition: transform 1.1s cubic-bezier(0.6, 0, 0.25, 1);
+  }
+  .is-upright .rot { transform: rotate(0deg) scale(1); }
+
+  .card {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    perspective: 2000px;
+    transform-style: preserve-3d;
+  }
+
+  .no-anim, .no-anim * { transition: none !important; }
+
+  /* ---------- panels ---------- */
+  /* The site's prose rules give every p a 55% width, 2rem of right padding
+     and a top margin, which pushes centred card text off-centre. Reset them
+     at element specificity: enough to beat the site's bare `p` rules (this
+     sheet loads after them), not enough to beat the card's own classes.
+     :global, because Astro's scoping would otherwise add an attribute to
+     both compounds and lift this above every single-class rule below. */
+  :global(:where(.nenga, .picker) :is(p, h1, h2)) {
+    text-align: start; /* the site justifies p, which stretches word spaces */
+    width: auto;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .panel {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    border-radius: 3px;
+    overflow: hidden;
+    container-type: size;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 30px rgba(60, 40, 20, 0.14);
+  }
+
+  .cover {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 1.3s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .is-vertical .cover { transform-origin: right center; }
+  .is-open .cover { transform: rotateY(calc(-180deg * var(--dir))); }
+
+  .cover-front,
+  .cover-back { backface-visibility: hidden; }
+  .cover-front { transform: translateZ(0.5px); }
+  .cover-back { transform: rotateY(180deg) translateZ(0.5px); }
+
+  /* A hairline where the fold meets the inside page. */
+  .base::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: 6%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .nenga:not(.is-vertical) .base::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.07), transparent);
+  }
+  .nenga.is-vertical .base::before {
+    right: 0;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.07), transparent);
+  }
+
+  /* ---------- decoration ---------- */
+  .frame {
+    position: absolute;
+    inset: 4.5cqmin;
+    border: 1px solid var(--gold);
+    outline: 1px solid var(--gold-soft);
+    outline-offset: -1.6cqmin;
+    pointer-events: none;
+  }
+
+  .sun {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 38%, #e0533f, var(--vermilion) 70%);
+  }
+
+  /* Seigaiha, the overlapping-wave pattern, after Lea Verou's CSS3 patterns
+     gallery. */
+  .waves {
+    --a: var(--paper);
+    --b: rgba(184, 149, 90, 0.28);
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 18%;
+    background-color: var(--a);
+    background-image:
+      radial-gradient(circle at 100% 150%, var(--a) 24%, var(--b) 25%, var(--b) 28%, var(--a) 29%, var(--a) 36%, var(--b) 36%, var(--b) 40%, transparent 40%, transparent),
+      radial-gradient(circle at 0 150%, var(--a) 24%, var(--b) 25%, var(--b) 28%, var(--a) 29%, var(--a) 36%, var(--b) 36%, var(--b) 40%, transparent 40%, transparent),
+      radial-gradient(circle at 50% 100%, var(--b) 10%, var(--a) 11%, var(--a) 23%, var(--b) 24%, var(--b) 30%, var(--a) 31%, var(--a) 43%, var(--b) 44%, var(--b) 50%, var(--a) 51%, var(--a) 63%, var(--b) 64%, var(--b) 71%, transparent 71%, transparent),
+      radial-gradient(circle at 100% 50%, var(--b) 5%, var(--a) 5%, var(--a) 15%, var(--b) 16%, var(--b) 20%, var(--a) 21%, var(--a) 30%, var(--b) 31%, var(--b) 35%, var(--a) 36%, var(--a) 45%, var(--b) 46%, var(--b) 49%, transparent 50%, transparent),
+      radial-gradient(circle at 0 50%, var(--b) 5%, var(--a) 5%, var(--a) 15%, var(--b) 16%, var(--b) 20%, var(--a) 21%, var(--a) 30%, var(--b) 31%, var(--b) 35%, var(--a) 36%, var(--a) 45%, var(--b) 46%, var(--b) 49%, transparent 50%, transparent);
+    background-size: 12cqmin 6cqmin;
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+    mask-image: linear-gradient(to top, #000 40%, transparent);
+  }
+  .waves.full {
+    height: 100%;
+    --b: rgba(184, 149, 90, 0.16);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* ---------- landscape face ----------
+     Laid out at landscape size (--h × --w), centred on the portrait panel and
+     turned -90° to cancel the card's +90°. */
+  .face-land {
+    position: absolute;
+    width: var(--h);
+    height: var(--w);
+    left: calc((var(--w) - var(--h)) / 2);
+    top: calc((var(--h) - var(--w)) / 2);
+    transform: rotate(-90deg);
+    container-type: size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqh;
+    transition: opacity 0.6s ease 0.15s;
+    background: var(--paper);
+  }
+  .is-upright .face-land { opacity: 0; }
+
+  .face-land .sun {
+    width: 16cqh;
+    height: 16cqh;
+    top: 14cqh;
+    left: 14cqw;
+  }
+
+  .land-title {
+    margin: 0;
+    font-size: 13cqh !important;
+    line-height: 1.1;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .land-sub {
+    margin: 0;
+    font-size: 5.5cqh !important;
+    color: var(--vermilion);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- portrait cover ---------- */
+  .face-port {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5cqh;
+    opacity: 0;
+    transition: opacity 0.7s ease 0.5s;
+  }
+  .is-upright .face-port { opacity: 1; }
+
+  .face-port .sun {
+    width: 46cqw;
+    height: 46cqw;
+    top: 13cqh;
+    left: 27cqw;
+    opacity: 0.92;
+  }
+
+  .port-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 15cqw !important;
+    line-height: 1.15;
+    font-weight: 700;
+    text-align: center;
+    padding: 0 8cqw;
+  }
+  .port-sub {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 5cqw !important;
+    color: var(--vermilion);
+  }
+
+  /* Vertical languages: the title runs down the middle over the sun. */
+  .is-vertical .face-port {
+    flex-direction: row-reverse;
+    gap: 6cqw;
+  }
+  .is-vertical .port-title {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 19cqw !important;
+    padding: 0;
+  }
+  .is-vertical .port-sub {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    align-self: flex-end;
+    margin-bottom: 14cqh;
+  }
+  .is-vertical .face-port .sun { top: 9cqh; }
+
+  /* ---------- inside: ornament page ---------- */
+  .cover-back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6cqh;
+  }
+  .seal {
+    position: relative;
+    width: 42cqw;
+    height: 42cqw;
+    display: grid;
+    place-items: center;
+    background: var(--vermilion);
+    color: var(--paper);
+    font-family: fot-tsukuaoldmin-pr6n, "local-serif-ja-b", "source-han-serif-sc", serif;
+    font-weight: 700;
+    font-size: 30cqw;
+    line-height: 1;
+    border-radius: 6%;
+    box-shadow: inset 0 0 0 1.4cqw var(--vermilion), inset 0 0 0 2.2cqw var(--paper);
+  }
+  .zodiac {
+    position: relative;
+    margin: 0;
+    font-size: 5.5cqw !important;
+  }
+
+  /* ---------- inside: message page ---------- */
+  .message {
+    position: absolute;
+    inset: 12cqw 11cqw;
+    display: flex;
+    flex-direction: column;
+    /* Eases in once the card is open: a fade with a short rise. */
+    opacity: 0;
+    transform: translateY(0.8rem);
+    transition:
+      opacity 1.1s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .is-revealed .message { opacity: 1; transform: none; }
+
+  .msg-heading {
+    margin: 0 0 6cqh;
+    font-size: 7.5cqw !important;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--vermilion);
+  }
+  .msg-body {
+    margin: 0 0 2cqh;
+    font-size: 4.3cqw !important;
+    line-height: 1.75;
+    width: auto;
+  }
+  .msg-sign {
+    margin: auto 0 0;
+    font-size: 5cqw !important;
+    text-align: right;
+  }
+
+  .is-vertical .message {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    inset: 11cqw 12cqw;
+  }
+  .is-vertical .num { text-orientation: upright; }
+  .is-vertical .year { white-space: nowrap; }
+  .is-vertical .msg-heading { margin: 0 0 0 4cqw; font-size: 6cqw !important; }
+  .is-vertical .msg-body { margin: 0 0 0 1.5cqw; font-size: 3.9cqw !important; line-height: 1.75; }
+  .is-vertical .msg-sign { text-align: end; }
+  .is-vertical .msg-sign { margin: 0 0 0 0; margin-inline-start: 0; margin-block-start: auto; }
+
+  /* ---------- per-language type ---------- */
+  .lang-en { font-family: adobe-caslon-pro, et-book, "Times New Roman", serif; }
+  .lang-el { font-family: minion-3, "Times New Roman", serif; }
+  .lang-fr,
+  .lang-de,
+  .lang-nl { font-family: adobe-caslon-pro, et-book, "Times New Roman", serif; }
+  /* The site's :lang(hi) rule already sets this on every element; here for
+     the card as a whole. */
+  .lang-hi { font-family: linotype-devanagari, adobe-caslon-pro, serif; }
+  .lang-ko { font-family: adobe-caslon-pro, et-book, "OnulSamhwa", "AppleMyungjo", serif; }
+  .lang-ko .port-title,
+  .lang-ko .land-title { font-family: "OnulKangsan", "OnulSamhwa", serif; font-weight: 400; }
+
+  /* Korean vertical setting. The running text is `mixed`, not `upright`:
+     upright gives every word space a full em of advance. Hangul stands
+     upright under mixed anyway. The . and , marks (see segs()) are the
+     exception: they are set the way the Samhwa showcase sets them --- the
+     full-range face, upright, with Samhwa's own `vert`/`vrt2` alternates,
+     which mixed would skip (U+002E is vo=R, so it would just be rotated).
+     Not justified: with word spaces in a short column, justification only
+     widens the gaps. */
+  .lang-ko.is-vertical .message,
+  .lang-ko.is-vertical .port-sub {
+    font-family: "OnulSamhwaFull", "OnulSamhwa", "source-han-serif-sc", serif;
+    text-orientation: mixed;
+  }
+  .lang-ko.is-vertical .msg-body {
+    margin-inline-end: 0;
+    margin-block-end: 4cqw; /* in vertical-rl: the gap to the next column */
+    line-height: 1.9;
+    text-align: start;
+  }
+  .lang-ja.is-vertical .msg-body {
+    margin-inline-end: 0;
+    margin-block-end: 4cqw; /* same paragraph gap as the Korean card */
+    /* No orphaned last column. Every size on the card is in cq units, so the
+       breaks are the same at any viewport, and the column length can be
+       chosen for the text. With years kept whole (.year) and 、。 never
+       starting a column, 26 characters ends the first paragraph on a
+       24-character column and the second on a 12-character one; 25 orphans
+       「す。」. Re-check if the Japanese text changes. */
+    /* 26 characters plus slack: exactly 26em overflows by a sub-pixel at
+       some sizes and densities, dropping to 25 a column. */
+    inline-size: 26.4em;
+  }
+
+  .lang-ko .kp {
+    font-family: "OnulSamhwaFull", serif;
+    font-weight: 400;
+    text-orientation: upright;
+    font-feature-settings: "vert" 1, "vrt2" 1;
+  }
+  .lang-ja { font-family: fot-tsukuaoldmin-pr6n, "local-serif-ja-b", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  /* The site's global `:lang(zh)` rule sets a Japanese Mincho on every
+     element tagged Chinese, which beats anything inherited from the card, so
+     each card's face is set on its text elements directly. Traditional
+     Chinese is Noto Serif TC, the Taiwan cut: punctuation centred in the em
+     box, the Taiwanese style, in vertical setting as well. */
+  .lang-zh-Hans,
+  .lang-zh-Hans :is(p, h1, h2, span) {
+    font-family: "source-han-serif-sc", "Songti SC", "Noto Serif SC", serif;
+  }
+  .lang-zh-Hant,
+  .lang-zh-Hant :is(p, h1, h2, span) {
+    font-family: "Noto Serif TC", "source-han-serif-tc", "Songti TC", serif;
+  }
+  /* Latin and Greek titles are several words long: smaller, and broken over
+     balanced lines inside the frame rather than running past it. */
+  .lang-en .port-title,
+  .lang-el .port-title,
+  .lang-fr .port-title,
+  .lang-de .port-title,
+  .lang-nl .port-title,
+  .lang-hi .port-title {
+    font-weight: 400;
+    font-style: italic;
+    font-size: 12cqw !important;
+    max-width: 72cqw;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .lang-en .land-title,
+  .lang-el .land-title,
+  .lang-fr .land-title,
+  .lang-de .land-title,
+  .lang-nl .land-title { font-weight: 400; font-style: italic; }
+  /* Devanagari has no italic: upright titles for Hindi. */
+  .lang-hi .port-title { font-style: normal; }
+
+  /* ---------- controls ---------- */
+  .controls {
+    position: fixed;
+    left: 50%;
+    bottom: 2.5dvh;
+    transform: translate(-50%, 8px);
+    display: flex;
+    gap: 0.6rem;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    font-family: adobe-caslon-pro, et-book, serif;
+  }
+  .controls.is-shown { opacity: 1; transform: translate(-50%, 0); }
+  .controls[hidden] { display: none; }
+  .controls button,
+  .controls a {
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.4rem 0.9rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    background-image: none;
+    text-shadow: none;
+  }
+  .controls button:hover,
+  .controls a:hover { border-color: var(--vermilion); }
+  .controls .menu-toggle { display: none; }
+
+  /* ---------- small screens: one page at a time ----------
+     Two pages side by side make the text too small to read on a phone, so
+     the card is sized for a single page and, once open, shows the message
+     page; a swipe or tap (or the dots) moves to the other one. The message
+     page is the card's own position, so it needs no shift; the other page
+     is one page-width away, on the side the cover opened to. Lying
+     landscape, the larger card would overflow, so it is scaled down until
+     it turns: 0.72 fits a 1.48-ratio card into 94vw when --w is 86vw. */
+  .pager { display: none; }
+
+  @media (max-width: 640px), (max-aspect-ratio: 2/3) {
+    .nenga-page {
+      --w: min(86vw, 60dvh);
+      --land-scale: 0.72;
+    }
+    .nenga { touch-action: none; }
+    .is-open .shift { transform: none; }
+    .is-open.show-other .shift { transform: translateX(calc(var(--w) * var(--dir))); }
+
+    /* The buttons would crowd the card here, so they fold behind a small
+       round toggle in the top-right corner and slide out beneath it. */
+    .controls {
+      left: auto;
+      right: 4vw;
+      top: 3dvh;
+      bottom: auto;
+      transform: translateY(-6px);
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+    .controls.is-shown { transform: none; }
+    .controls .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+    .controls > :not(.menu-toggle) {
+      opacity: 0;
+      transform: translateX(0.8rem);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .controls.menu-open > :not(.menu-toggle) {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+    .controls.menu-open > :nth-child(3) { transition-delay: 0.04s; }
+    .controls.menu-open > :nth-child(4) { transition-delay: 0.08s; }
+
+    /* Just under the card: it is centred in the viewport, so its bottom
+       edge is half the viewport plus half its height. */
+    .pager:not([hidden]) {
+      position: fixed;
+      left: 50%;
+      top: calc(50dvh + var(--h) / 2 + 1.1rem);
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.7rem;
+    }
+    .pager button {
+      width: 0.6rem;
+      height: 0.6rem;
+      padding: 0;
+      border: 1px solid var(--vermilion);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .pager button.is-active { background: var(--vermilion); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nenga *, .picker { transition-duration: 0.01ms !important; animation: none !important; }
+  }
+</style>
