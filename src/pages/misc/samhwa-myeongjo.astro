@@ -40,6 +40,19 @@ import "@/styles/site.scss";
     font-display: swap;
   }
 
+  /* Samhwa's vertical punctuation, pre-substituted: in this file . , ? 「」 “”
+     and the rest map straight to the glyphs Samhwa's `vert` feature would
+     pick, with the same metrics. Safari doesn't apply `vert` to upright
+     ASCII marks, so asking for the feature (as below) only works in Chrome
+     and Firefox; with this face first in the stack every browser gets the
+     vertical forms without it. Vertical settings only. */
+  @font-face {
+    font-family: "SamhwaVerticalPunct";
+    src: url("/fonts/Samhwa/samhwa-vertical-punct.woff2") format("woff2");
+    unicode-range: U+0021, U+0027-0029, U+002C, U+002E, U+003B, U+003F, U+007E, U+00AB, U+00B7, U+00BB, U+2018-2019, U+201C-201D, U+2039-203A, U+300C-300D;
+    font-display: block;
+  }
+
   /* Override the site's constrained body for a full-page showcase. */
   body.samhwa-showcase {
     width: 100%;
@@ -71,7 +84,7 @@ import "@/styles/site.scss";
   }
 
   .samhwa-title {
-    font-family: "OnulSamhwaFull", "OnulSamhwa", "source-han-serif-sc", serif;
+    font-family: "SamhwaVerticalPunct", "OnulSamhwaFull", "OnulSamhwa", "source-han-serif-sc", serif;
     font-size: clamp(3rem, 11vh, 9rem);
     font-weight: 400;
     line-height: 1;
@@ -89,7 +102,7 @@ import "@/styles/site.scss";
        between them instead of on the viewport. Collapses to 0 when the text
        is long enough to fill the width, which is what you want. */
     margin-block: auto;
-    font-family: "OnulSamhwaFull", "OnulSamhwa", "source-han-serif-sc", serif;
+    font-family: "SamhwaVerticalPunct", "OnulSamhwaFull", "OnulSamhwa", "source-han-serif-sc", serif;
     font-size: clamp(1.5rem, 4.4vh, 3rem) !important;
     line-height: 1.9; /* in vertical text this is the column width */
     text-align: justify;

@@ -9,6 +9,7 @@ type Card = {
   lang: string;
   label: string;
   vertical: boolean;
+  rtl?: boolean; // right-to-left script: hinge on the right, like a book in it
   title: string; // landscape face + portrait cover
   sub: string; // year line under the title
   zodiac: string; // caption under the seal
@@ -26,10 +27,10 @@ const cards: Card[] = [
     title: "Happy New Year",
     sub: "2027",
     zodiac: "Year of the Sheep",
-    heading: "Season’s Greetings",
+    heading: "Warmest Wishes",
     body: [
-      "Thanks to all the help you gave me over the past year, I was able to bring 2026 to a safe and peaceful close. I am especially grateful to everyone who gave me such strength as I made a new start in a new place.",
-      "With the hope that 2027 brings a little more kindness to us all, and a world where we live together in peace and care for one another, I send you my New Year’s greetings. Thank you, always.",
+      "Thank you for all your help over the past year. Because of you, 2026 came to a safe and peaceful end. A special thank-you to everyone who gave me so much strength as I made a new start in a new place.",
+      "I hope 2027 brings a little more kindness to all of us, and a world where we live together in peace and look out for one another. Wishing you a happy New Year, and thank you, as always.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -73,8 +74,8 @@ const cards: Card[] = [
     zodiac: "丁未年",
     heading: "恭贺新禧",
     body: [
-      "承蒙各位过去一年的关照与帮助，我得以平安顺遂地走过了2026年。在我于新的地方重新出发之际，给予我莫大力量的各位，我更要致以格外深切的谢意。",
-      "愿2027年能成为对大家都更温暖一些的一年，谨此致以新年的问候。一直以来，衷心感谢。",
+      "感谢大家过去一年的照顾与帮助，让我平平安安地走过了2026年。特别感谢在我到新的地方重新出发时，给了我莫大力量的每一位。",
+      "愿2027年对大家来说都更温暖一些，愿我们能彼此关照、和平共处。在此献上新年的祝福，一直以来，谢谢大家。",
     ],
     sign: "權榮彬",
   },
@@ -88,8 +89,8 @@ const cards: Card[] = [
     zodiac: "丁未年",
     heading: "新年快樂",
     body: [
-      "承蒙各位過去一年的關照與幫助，我得以平安順遂地走過了二〇二六年。在我於新的地方重新出發之際，給予我莫大力量的各位，我更要致上格外深切的謝意。",
-      "願二〇二七年能成為對大家都更溫暖一些的一年，謹此致上新年的問候。一直以來，衷心感謝。",
+      "感謝大家過去一年的照顧與幫忙，讓我平平安安地走過了二〇二六年。特別感謝在我到新的地方重新出發時，給了我莫大力量的每一位。",
+      "願二〇二七年對大家來說都更溫暖一些，願我們能彼此關照、和平共處。在此獻上新年的祝福，一直以來，謝謝大家。",
     ],
     sign: "權榮彬",
   },
@@ -103,8 +104,8 @@ const cards: Card[] = [
     zodiac: "Χρονιά του Προβάτου",
     heading: "Χρόνια Πολλά",
     body: [
-      "Χάρη στη βοήθεια που μου προσφέρατε την περασμένη χρονιά, έκλεισα το 2026 ήσυχα και χωρίς αναποδιές. Ευχαριστώ ιδιαιτέρως όλους όσοι μου στάθηκαν μεγάλο στήριγμα καθώς έκανα ένα νέο ξεκίνημα σε έναν νέο τόπο.",
-      "Με την ελπίδα το 2027 να φέρει σε όλους μας λίγη περισσότερη καλοσύνη, και έναν κόσμο όπου ζούμε αρμονικά και νοιαζόμαστε ο ένας για τον άλλον, σας στέλνω τις ευχές μου για τον νέο χρόνο. Σας ευχαριστώ πάντα.",
+      "Σας ευχαριστώ για όλη τη βοήθειά σας τη χρονιά που πέρασε· χάρη σε εσάς, το 2026 έκλεισε ήρεμα και όμορφα. Ένα ιδιαίτερο ευχαριστώ σε όσους μου έδωσαν τόση δύναμη καθώς έκανα μια νέα αρχή σε έναν καινούριο τόπο.",
+      "Εύχομαι το 2027 να φέρει σε όλους μας λίγη περισσότερη καλοσύνη, και έναν κόσμο όπου ζούμε μαζί ειρηνικά και φροντίζουμε ο ένας τον άλλον. Καλή χρονιά, και σας ευχαριστώ, όπως πάντα.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -118,8 +119,8 @@ const cards: Card[] = [
     zodiac: "Année du Mouton",
     heading: "Meilleurs vœux",
     body: [
-      "Grâce à toute l’aide que vous m’avez apportée au cours de l’année écoulée, j’ai pu clore 2026 sereinement et sans encombre. Je remercie tout particulièrement celles et ceux qui ont été pour moi un si grand soutien alors que je prenais un nouveau départ dans un nouvel endroit.",
-      "En espérant que 2027 nous apporte à tous un peu plus de bienveillance, et un monde où nous vivons ensemble en paix, attentifs les uns aux autres, je vous adresse mes meilleurs vœux pour la nouvelle année. Encore et toujours merci.",
+      "Merci pour toute l’aide que vous m’avez apportée cette année : grâce à vous, 2026 s’est terminée dans la sérénité. Un merci tout particulier à celles et ceux qui m’ont donné tant de force alors que je prenais un nouveau départ dans un nouvel endroit.",
+      "J’espère que 2027 nous apportera à tous un peu plus de bienveillance, et un monde où l’on vit ensemble en paix, en prenant soin les uns des autres. Je vous souhaite une très belle année, et merci, encore et toujours.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -133,8 +134,8 @@ const cards: Card[] = [
     zodiac: "Jahr des Schafes",
     heading: "Herzliche Neujahrsgrüße",
     body: [
-      "Dank all der Hilfe, die Sie mir im vergangenen Jahr geschenkt haben, konnte ich das Jahr 2026 wohlbehalten und in Frieden abschließen. Ganz besonders danke ich allen, die mir bei meinem Neuanfang an einem neuen Ort so viel Kraft gegeben haben.",
-      "In der Hoffnung, dass 2027 uns allen ein wenig mehr Güte schenkt – und eine Welt, in der wir friedlich zusammenleben und füreinander da sind –, sende ich Ihnen meine herzlichen Grüße zum neuen Jahr. Mit stets herzlichem Dank.",
+      "Vielen Dank für all Ihre Unterstützung im vergangenen Jahr – dank Ihnen konnte ich 2026 gut und in Ruhe abschließen. Ein ganz besonderer Dank gilt allen, die mir bei meinem Neuanfang an einem neuen Ort so viel Kraft gegeben haben.",
+      "Ich wünsche uns allen, dass 2027 ein wenig mehr Freundlichkeit bringt – und eine Welt, in der wir friedlich zusammenleben und aufeinander achten. Ein frohes neues Jahr und, wie immer, herzlichen Dank.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -148,8 +149,8 @@ const cards: Card[] = [
     zodiac: "Jaar van het Schaap",
     heading: "Beste wensen",
     body: [
-      "Dankzij alle hulp die u mij het afgelopen jaar hebt geboden, heb ik 2026 rustig en zonder tegenslag kunnen afsluiten. Bijzonder dankbaar ben ik iedereen die mij zo veel kracht heeft gegeven toen ik op een nieuwe plek een nieuwe start maakte.",
-      "In de hoop dat 2027 ons allen wat meer vriendelijkheid brengt, en een wereld waarin we in vrede samenleven en naar elkaar omkijken, stuur ik u mijn beste wensen voor het nieuwe jaar. Met blijvende dank.",
+      "Bedankt voor alle hulp het afgelopen jaar. Dankzij jullie heb ik 2026 rustig en goed kunnen afsluiten. Een extra groot dankjewel aan iedereen die mij zo heeft gesteund toen ik op een nieuwe plek opnieuw begon.",
+      "Ik hoop dat 2027 ons allemaal wat meer vriendelijkheid brengt, en een wereld waarin we in vrede samenleven en naar elkaar omkijken. Een gelukkig nieuwjaar, en zoals altijd: dank jullie wel.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -163,8 +164,55 @@ const cards: Card[] = [
     zodiac: "भेड़ का वर्ष",
     heading: "हार्दिक शुभकामनाएँ",
     body: [
-      "बीते वर्ष में आपसे मिली सहायता के कारण 2026 सकुशल और शांतिपूर्वक पूरा हुआ। नई जगह पर नई शुरुआत करते समय जिन सभी ने मुझे इतना संबल दिया, उनका मैं विशेष रूप से आभारी हूँ।",
-      "इस आशा के साथ कि 2027 हम सभी के जीवन में थोड़ी और करुणा लाए, और एक ऐसी दुनिया बने जहाँ हम शांति से साथ रहें और एक-दूसरे का ध्यान रखें, मेरी ओर से नववर्ष की हार्दिक शुभकामनाएँ स्वीकार करें। सदा आभार सहित।",
+      "बीते साल आपकी हर मदद के लिए बहुत-बहुत धन्यवाद। आपकी वजह से 2026 सुख-शांति से बीता। नई जगह पर नई शुरुआत करते समय जिन्होंने मुझे इतना हौसला दिया, उन सभी का ख़ास तौर पर शुक्रिया।",
+      "मेरी कामना है कि 2027 हम सबके लिए थोड़ी और दयालुता लेकर आए, और ऐसी दुनिया बने जहाँ हम मिल-जुलकर शांति से रहें और एक-दूसरे का ख़याल रखें। नए साल की ढेरों शुभकामनाएँ, और हमेशा की तरह, दिल से धन्यवाद।",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "es",
+    lang: "es",
+    label: "Español",
+    vertical: false,
+    title: "Feliz Año Nuevo",
+    sub: "2027",
+    zodiac: "Año de la Oveja",
+    heading: "Mis mejores deseos",
+    body: [
+      "Muchas gracias por todo el apoyo que me han dado este año: con su ayuda he podido despedir 2026 en paz y sin sobresaltos. Y un agradecimiento muy especial a quienes me dieron tanta fuerza al empezar de nuevo en un lugar nuevo.",
+      "Ojalá 2027 nos traiga a todos un poco más de bondad, y un mundo en el que convivamos en paz y cuidemos unos de otros. Les deseo un muy feliz Año Nuevo, y gracias, como siempre.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "ar",
+    lang: "ar",
+    label: "العربية",
+    vertical: false,
+    rtl: true,
+    title: "سنة سعيدة",
+    sub: "2027",
+    zodiac: "عام الخروف",
+    heading: "كل عام وأنتم بخير",
+    body: [
+      "شكرًا لكم على كل ما قدّمتموه لي من دعم في العام الماضي؛ فبفضلكم مضى عام 2026 بسلام وطمأنينة. وشكرٌ خاص لكل من منحني القوة وأنا أبدأ من جديد في مكان جديد.",
+      "أتمنى أن يحمل عام 2027 لنا جميعًا مزيدًا من اللطف، وأن نعيش معًا في عالمٍ يسوده السلام ويهتم فيه بعضنا ببعض. أطيب التمنيات بعام جديد سعيد، وشكرًا لكم دائمًا.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "ur",
+    lang: "ur",
+    label: "اردو",
+    vertical: false,
+    rtl: true,
+    title: "نیا سال مبارک",
+    sub: "2027",
+    zodiac: "بھیڑ کا سال",
+    heading: "نئے سال کی دلی مبارکباد",
+    body: [
+      "پچھلے سال آپ کی ہر مدد کا بہت شکریہ۔ آپ کی بدولت 2026 خیریت اور سکون سے گزرا۔ نئی جگہ پر نئی شروعات کرتے ہوئے جنہوں نے مجھے اتنا حوصلہ دیا، ان سب کا خاص طور پر شکریہ۔",
+      "میری دعا ہے کہ 2027 ہم سب کے لیے تھوڑی اور مہربانی لائے، اور ایسی دنیا بنے جہاں ہم امن سے مل جل کر رہیں اور ایک دوسرے کا خیال رکھیں۔ نیا سال مبارک ہو، اور ہمیشہ کی طرح، دل سے شکریہ۔",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -206,7 +254,7 @@ const segs = (text: string, c: Card): Seg[] => {
          in the corner, horizontally and in vertical setting alike. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" />
     <!-- Same kit as BaseLayout. Every language's card is in the static HTML
          (only the chosen one is shown), so the kit's subsetter sees all the
          CJK text up front rather than text injected after load. -->
@@ -252,9 +300,10 @@ const segs = (text: string, c: Card): Seg[] => {
       <section class="stage" id="stage" hidden>
         {cards.map((c) => (
           <div
-            class:list={["nenga", c.vertical && "is-vertical", `lang-${c.code}`]}
+            class:list={["nenga", c.vertical && "is-vertical", c.rtl && "is-rtl", `lang-${c.code}`]}
             data-card={c.code}
             lang={c.lang}
+            dir={c.rtl ? "rtl" : undefined}
             hidden
           >
             <div class="enter">
@@ -314,7 +363,7 @@ const segs = (text: string, c: Card): Seg[] => {
 
       <nav class="controls" id="controls" hidden>
         {/* Small screens only: the buttons fold away behind this. */}
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">⋯</button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span></button>
         <button type="button" id="replay">↺</button>
         <button type="button" id="change">Language</button>
         <a href="/">Home</a>
@@ -375,13 +424,29 @@ const segs = (text: string, c: Card): Seg[] => {
         url.searchParams.set("lang", code);
         history.replaceState(null, "", url);
 
+        // On small screens the open card shows one page at a time, so it
+        // reads in order: the card follows the cover as it opens, onto the
+        // first inside page (the seal), holds there, then slides on to the
+        // message, which only then appears.
+        const onePage = narrow.matches;
         let t = 60; // let the reset paint before the first transition
         for (const [cls, wait] of steps) {
           t += wait;
+          if (cls === "is-revealed" && onePage) {
+            const hold = reduced ? 300 : 2500; // from the start of the unfold (1.3s)
+            timers.push(
+              window.setTimeout(() => {
+                card.classList.remove("show-other");
+                updatePager();
+              }, t + hold - wait),
+            );
+            t += hold + (reduced ? 0 : 1300) - wait;
+          }
           timers.push(
             window.setTimeout(() => {
               card.classList.add(cls);
               if (cls === "is-open") {
+                if (onePage) card.classList.add("show-other");
                 pager.hidden = false;
                 updatePager();
               }
@@ -400,7 +465,7 @@ const segs = (text: string, c: Card): Seg[] => {
       // cover to the left, so the left page is the seal and the right one
       // the message; vertical cards are the mirror image.
       function leftIsSeal(card: HTMLElement) {
-        return !card.classList.contains("is-vertical");
+        return !card.classList.contains("is-vertical") && !card.classList.contains("is-rtl");
       }
       function showSide(side: "left" | "right") {
         if (!current || !current.classList.contains("is-open")) return;
@@ -487,6 +552,18 @@ const segs = (text: string, c: Card): Seg[] => {
      faces are clipped to Hangul by unicode-range, which sends every mark of
      punctuation to a fallback that has no vertical forms. Same files as the
      site faces, so no extra download. */
+  /* Samhwa's vertical punctuation, pre-substituted: in this file . , ? 「」 “”
+     and the rest map straight to the glyphs Samhwa's `vert` feature would
+     pick, with the same metrics. Safari doesn't apply `vert` to upright
+     ASCII marks, so asking for the feature (as below) only works in Chrome
+     and Firefox; with this face first in the stack every browser gets the
+     vertical forms without it. Vertical settings only. */
+  @font-face {
+    font-family: "SamhwaVerticalPunct";
+    src: url("/fonts/Samhwa/samhwa-vertical-punct.woff2") format("woff2");
+    unicode-range: U+0021, U+0027-0029, U+002C, U+002E, U+003B, U+003F, U+007E, U+00AB, U+00B7, U+00BB, U+2018-2019, U+201C-201D, U+2039-203A, U+300C-300D;
+    font-display: block;
+  }
   @font-face {
     font-family: "OnulSamhwaFull";
     src: url("/fonts/Samhwa/typeface-2d6c81e0.woff") format("woff");
@@ -588,8 +665,10 @@ const segs = (text: string, c: Card): Seg[] => {
   /* Minion 3's Greek is drawn smaller than Caslon's Latin at the same size. */
   .picker-btn:lang(el) { font-family: minion-3, serif; font-size: 1.3rem; }
   .picker-btn:lang(hi) { font-family: linotype-devanagari, serif; font-size: 1.3rem; }
+  .picker-btn:lang(ar) { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; }
+  .picker-btn:lang(ur) { font-family: "Noto Nastaliq Urdu", serif; font-size: 1.15rem; line-height: 1.6; }
   /* Adobe Caslon's ascent/descent sit its glyphs high in a centred line box. */
-  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl)) { padding-top: 0.2em; }
+  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es)) { padding-top: 0.2em; }
   .picker-btn:hover,
   .picker-btn:focus-visible {
     transform: translateY(-2px);
@@ -615,7 +694,7 @@ const segs = (text: string, c: Card): Seg[] => {
     display: grid;
     place-items: center;
   }
-  .nenga.is-vertical { --dir: -1; }
+  .nenga:is(.is-vertical, .is-rtl) { --dir: -1; }
 
   .enter {
     opacity: 0;
@@ -676,12 +755,21 @@ const segs = (text: string, c: Card): Seg[] => {
     transform-style: preserve-3d;
     transform-origin: left center;
     transition: transform 1.3s cubic-bezier(0.45, 0, 0.2, 1);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 30px rgba(60, 40, 20, 0.14);
   }
-  .is-vertical .cover { transform-origin: right center; }
+  :is(.is-vertical, .is-rtl) .cover { transform-origin: right center; }
   .is-open .cover { transform: rotateY(calc(-180deg * var(--dir))); }
 
   .cover-front,
-  .cover-back { backface-visibility: hidden; }
+  .cover-back {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    /* The cover's shadow is drawn once, by .cover itself: Safari paints a
+       face's box-shadow even when the face is turned away, which laid a
+       ghost shadow over the page beside it. */
+    box-shadow: none;
+  }
   .cover-front { transform: translateZ(0.5px); }
   .cover-back { transform: rotateY(180deg) translateZ(0.5px); }
 
@@ -694,11 +782,11 @@ const segs = (text: string, c: Card): Seg[] => {
     pointer-events: none;
     z-index: 1;
   }
-  .nenga:not(.is-vertical) .base::before {
+  .nenga:not(.is-vertical, .is-rtl) .base::before {
     left: 0;
     background: linear-gradient(to right, rgba(0, 0, 0, 0.07), transparent);
   }
-  .nenga.is-vertical .base::before {
+  .nenga:is(.is-vertical, .is-rtl) .base::before {
     right: 0;
     background: linear-gradient(to left, rgba(0, 0, 0, 0.07), transparent);
   }
@@ -933,6 +1021,18 @@ const segs = (text: string, c: Card): Seg[] => {
   /* The site's :lang(hi) rule already sets this on every element; here for
      the card as a whole. */
   .lang-hi { font-family: linotype-devanagari, adobe-caslon-pro, serif; }
+  .lang-es { font-family: adobe-caslon-pro, et-book, "Times New Roman", serif; }
+  .lang-ar,
+  .lang-ar :is(p, h1, h2, span) { font-family: "Noto Naskh Arabic", adobe-caslon-pro, serif; }
+  .lang-ur,
+  .lang-ur :is(p, h1, h2, span) { font-family: "Noto Nastaliq Urdu", adobe-caslon-pro, serif; }
+  /* The signature stays in Latin; Caslon, set at the left (the line's end). */
+  .is-rtl .msg-sign { text-align: left; font-family: adobe-caslon-pro, serif !important; }
+  .lang-ar .msg-body { line-height: 1.9; }
+  /* Nastaliq's stacked joins need far more room between lines. */
+  .lang-ur .msg-heading { line-height: 2; font-size: 6.5cqw !important; }
+  .lang-ur .msg-body { line-height: 2.35; font-size: 4cqw !important; text-wrap: pretty; }
+  .lang-ur :is(.port-title, .land-title) { line-height: 1.9; }
   .lang-ko { font-family: adobe-caslon-pro, et-book, "OnulSamhwa", "AppleMyungjo", serif; }
   .lang-ko .port-title,
   .lang-ko .land-title { font-family: "OnulKangsan", "OnulSamhwa", serif; font-weight: 400; }
@@ -971,7 +1071,7 @@ const segs = (text: string, c: Card): Seg[] => {
   }
 
   .lang-ko .kp {
-    font-family: "OnulSamhwaFull", serif;
+    font-family: "SamhwaVerticalPunct", "OnulSamhwaFull", serif;
     font-weight: 400;
     text-orientation: upright;
     font-feature-settings: "vert" 1, "vrt2" 1;
@@ -997,7 +1097,10 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-fr .port-title,
   .lang-de .port-title,
   .lang-nl .port-title,
-  .lang-hi .port-title {
+  .lang-hi .port-title,
+  .lang-es .port-title,
+  .lang-ar .port-title,
+  .lang-ur .port-title {
     font-weight: 400;
     font-style: italic;
     font-size: 12cqw !important;
@@ -1009,9 +1112,10 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-el .land-title,
   .lang-fr .land-title,
   .lang-de .land-title,
-  .lang-nl .land-title { font-weight: 400; font-style: italic; }
-  /* Devanagari has no italic: upright titles for Hindi. */
-  .lang-hi .port-title { font-style: normal; }
+  .lang-nl .land-title,
+  .lang-es .land-title { font-weight: 400; font-style: italic; }
+  /* Devanagari and Arabic script have no italic: upright titles. */
+  :is(.lang-hi, .lang-ar, .lang-ur) .port-title { font-style: normal; }
 
   /* ---------- controls ---------- */
   .controls {
@@ -1084,9 +1188,20 @@ const segs = (text: string, c: Card): Seg[] => {
       height: 2.4rem;
       padding: 0;
       border-radius: 50%;
-      font-size: 1.3rem;
-      line-height: 1;
     }
+    /* Drawn, not typed: a glyph sits on its font's baseline and never quite
+       centres in the circle. Three 2px bars, 5px apart, centred exactly. */
+    .menu-icon {
+      display: block;
+      width: 1rem;
+      height: 12px;
+      background:
+        linear-gradient(currentColor, currentColor) 0 0 / 100% 2px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+      transition: transform 0.25s ease;
+    }
+    .controls.menu-open .menu-icon { transform: rotate(90deg); }
     .controls > :not(.menu-toggle) {
       opacity: 0;
       transform: translateX(0.8rem);
