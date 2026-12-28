@@ -486,25 +486,51 @@ const segs = (text: string, c: Card): Seg[] => {
         showSide(leftActive ? "right" : "left");
       }
 
+      // Taps and swipes are taken on <main>, which fills the viewport: .stage is
+      // display: contents, and with no box of its own iOS Safari doesn't
+      // reliably send it touches. Fingers go through touch events, which
+      // Safari doesn't cancel mid-swipe as it may pointer events; pointer
+      // events serve the mouse and pen.
+      const main = document.querySelector<HTMLElement>(".nenga-main")!;
       let start: { x: number; y: number } | null = null;
-      stage.addEventListener("pointerdown", (e) => {
-        start = { x: e.clientX, y: e.clientY };
-      });
-      stage.addEventListener("pointerup", (e) => {
-        if (!start || !narrow.matches) return;
-        const dx = e.clientX - start.x;
-        const dy = e.clientY - start.y;
+      function gestureStart(target: EventTarget | null, x: number, y: number) {
+        const onButton = (target as Element | null)?.closest?.("button, a");
+        start = current && narrow.matches && !onButton ? { x, y } : null;
+      }
+      function gestureEnd(x: number, y: number) {
+        if (!start) return;
+        const dx = x - start.x;
+        const dy = y - start.y;
         start = null;
         // With the menu out, a touch on the card just puts it away.
         if (controls.classList.contains("menu-open")) {
           setMenu(false);
           return;
         }
-        if (Math.abs(dx) < 12 && Math.abs(dy) < 12) toggleSide(); // tap
-        else if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (Math.hypot(dx, dy) < 24) toggleSide(); // tap, allowing for a finger's wobble
+        else if (Math.abs(dx) > Math.abs(dy)) {
           // Finger moving right pulls the left page into view, and vice versa.
           showSide(dx > 0 ? "left" : "right");
         }
+      }
+      main.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        if (e.touches.length === 1) gestureStart(e.target, t.clientX, t.clientY);
+        else start = null; // a second finger: not a tap or swipe
+      }, { passive: true });
+      main.addEventListener("touchmove", (e) => {
+        if (start && e.cancelable) e.preventDefault(); // keep Safari from scrolling instead
+      }, { passive: false });
+      main.addEventListener("touchend", (e) => {
+        const t = e.changedTouches[0];
+        gestureEnd(t.clientX, t.clientY);
+      });
+      main.addEventListener("touchcancel", () => { start = null; });
+      main.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "touch") gestureStart(e.target, e.clientX, e.clientY);
+      });
+      main.addEventListener("pointerup", (e) => {
+        if (e.pointerType !== "touch") gestureEnd(e.clientX, e.clientY);
       });
       pager.addEventListener("click", (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-side]");
@@ -604,6 +630,9 @@ const segs = (text: string, c: Card): Seg[] => {
 
   .nenga-main {
     position: relative;
+    /* A cover opening to the right runs off a phone's screen; unclipped, it
+       widens the layout viewport and takes the menu and dots with it. */
+    overflow: clip;
     min-height: 100dvh;
     display: grid;
     place-items: center;
@@ -665,7 +694,7 @@ const segs = (text: string, c: Card): Seg[] => {
   /* Minion 3's Greek is drawn smaller than Caslon's Latin at the same size. */
   .picker-btn:lang(el) { font-family: minion-3, serif; font-size: 1.3rem; }
   .picker-btn:lang(hi) { font-family: linotype-devanagari, serif; font-size: 1.3rem; }
-  .picker-btn:lang(ar) { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; }
+  .picker-btn:lang(ar) { font-family: adobe-naskh, "Noto Naskh Arabic", serif; font-size: 1.25rem; }
   .picker-btn:lang(ur) { font-family: "Noto Nastaliq Urdu", serif; font-size: 1.15rem; line-height: 1.6; }
   /* Adobe Caslon's ascent/descent sit its glyphs high in a centred line box. */
   .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es)) { padding-top: 0.2em; }
@@ -1023,12 +1052,26 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-hi { font-family: linotype-devanagari, adobe-caslon-pro, serif; }
   .lang-es { font-family: adobe-caslon-pro, et-book, "Times New Roman", serif; }
   .lang-ar,
-  .lang-ar :is(p, h1, h2, span) { font-family: "Noto Naskh Arabic", adobe-caslon-pro, serif; }
+  .lang-ar :is(p, h1, h2, span) {
+    font-family: adobe-naskh, "Noto Naskh Arabic", adobe-caslon-pro, serif;
+    font-synthesis: none; /* Adobe Naskh comes in one weight; no faked bold */
+    /* Adobe Naskh's ornamental ligatures and alternate letterforms. */
+    font-feature-settings: "dlig" 1, "salt" 1;
+  }
+  /* The display lines take the swash forms too, which need taller lines.
+     `swsh` already includes the font's ss02, and `salt` its ss03. */
+  .lang-ar :is(.port-title, .land-title, .msg-heading, .zodiac) {
+    font-feature-settings: "dlig" 1, "salt" 1, "swsh" 1;
+    font-weight: 500;
+    line-height: 1.7;
+  }
   .lang-ur,
   .lang-ur :is(p, h1, h2, span) { font-family: "Noto Nastaliq Urdu", adobe-caslon-pro, serif; }
   /* The signature stays in Latin; Caslon, set at the left (the line's end). */
   .is-rtl .msg-sign { text-align: left; font-family: adobe-caslon-pro, serif !important; }
-  .lang-ar .msg-body { line-height: 1.9; }
+  /* Adobe Naskh is drawn small for its size: about 15% up on the other cards. */
+  .lang-ar .msg-heading { font-size: 8.6cqw !important; }
+  .lang-ar .msg-body { font-size: 4.95cqw !important; line-height: 1.9; }
   /* Nastaliq's stacked joins need far more room between lines. */
   .lang-ur .msg-heading { line-height: 2; font-size: 6.5cqw !important; }
   .lang-ur .msg-body { line-height: 2.35; font-size: 4cqw !important; text-wrap: pretty; }
@@ -1090,6 +1133,8 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-zh-Hant :is(p, h1, h2, span) {
     font-family: "Noto Serif TC", "source-han-serif-tc", "Songti TC", serif;
   }
+  /* Same paragraph gap as the Japanese and Korean cards. */
+  .lang-zh-Hant.is-vertical .msg-body { margin-block-end: 4cqw; }
   /* Latin and Greek titles are several words long: smaller, and broken over
      balanced lines inside the frame rather than running past it. */
   .lang-en .port-title,
@@ -1164,7 +1209,11 @@ const segs = (text: string, c: Card): Seg[] => {
       --w: min(86vw, 60dvh);
       --land-scale: 0.72;
     }
-    .nenga { touch-action: none; }
+    .nenga-main:has(.stage:not([hidden])) {
+      touch-action: none;
+      -webkit-user-select: none; /* a slow tap would select text instead */
+      user-select: none;
+    }
     .is-open .shift { transform: none; }
     .is-open.show-other .shift { transform: translateX(calc(var(--w) * var(--dir))); }
 
