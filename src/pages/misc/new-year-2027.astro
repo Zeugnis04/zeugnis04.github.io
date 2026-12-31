@@ -1,5 +1,20 @@
 ---
 import "@/styles/site.scss";
+import { Image } from "astro:assets";
+import Lightbox from "@/components/Lightbox.astro";
+import { resolvePhotos } from "@/lib/images";
+
+/* The photos, in gallery order. Captions are in English on every card.
+   `shape` is the photo's cell in the gallery. */
+const photoList = [
+  { src: "alma-mater.jpeg", caption: "Alma Mater, Columbia University", shape: "tall" },
+  { src: "sunset.jpeg", caption: "Sunset from International House", shape: "" },
+  { src: "desert-palms.jpeg", caption: "Phoenix, Arizona", shape: "" },
+  { src: "cove.jpeg", caption: "Kaʻena Point, Oʻahu", shape: "" },
+  { src: "coast.jpeg", caption: "Kaʻena Point Trail, Oʻahu", shape: "" },
+  { src: "albatrosses.jpeg", caption: "Albatrosses", shape: "wide" },
+];
+const photos = (await resolvePhotos(photoList, "new-year-2027")).map((ph, i) => ({ ...ph, shape: photoList[i].shape }));
 
 /* One entry per language. `vertical` sets the portrait cover and the message
    in vertical-rl, and moves the hinge to the right edge so the card opens the
@@ -190,10 +205,12 @@ const cards: Card[] = [
     label: "العربية",
     vertical: false,
     rtl: true,
-    title: "سنة سعيدة",
+    // The display lines are stretched with kashidas (U+0640), for ornament:
+    // one to a word, only between letters that join. The body is left plain.
+    title: "ســـنة سعيـــدة",
     sub: "2027",
-    zodiac: "عام الخروف",
-    heading: "كل عام وأنتم بخير",
+    zodiac: "عــام الخــروف",
+    heading: "كــل عام وأنتــم بخيـــر",
     body: [
       "شكرًا لكم على كل ما قدّمتموه لي من دعم في العام الماضي؛ فبفضلكم مضى عام 2026 بسلام وطمأنينة. وشكرٌ خاص لكل من منحني القوة وأنا أبدأ من جديد في مكان جديد.",
       "أتمنى أن يحمل عام 2027 لنا جميعًا مزيدًا من اللطف، وأن نعيش معًا في عالمٍ يسوده السلام ويهتم فيه بعضنا ببعض. أطيب التمنيات بعام جديد سعيد، وشكرًا لكم دائمًا.",
@@ -213,6 +230,113 @@ const cards: Card[] = [
     body: [
       "پچھلے سال آپ کی ہر مدد کا بہت شکریہ۔ آپ کی بدولت 2026 خیریت اور سکون سے گزرا۔ نئی جگہ پر نئی شروعات کرتے ہوئے جنہوں نے مجھے اتنا حوصلہ دیا، ان سب کا خاص طور پر شکریہ۔",
       "میری دعا ہے کہ 2027 ہم سب کے لیے تھوڑی اور مہربانی لائے، اور ایسی دنیا بنے جہاں ہم امن سے مل جل کر رہیں اور ایک دوسرے کا خیال رکھیں۔ نیا سال مبارک ہو، اور ہمیشہ کی طرح، دل سے شکریہ۔",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "bn",
+    lang: "bn",
+    label: "বাংলা",
+    vertical: false,
+    title: "শুভ নতুন বছর",
+    sub: "২০২৭",
+    zodiac: "ভেড়ার বছর",
+    heading: "আন্তরিক শুভেচ্ছা",
+    body: [
+      "গত এক বছরে আপনাদের সব সাহায্যের জন্য অনেক ধন্যবাদ। আপনাদের জন্যই ২০২৬ সাল ভালোভাবে ও শান্তিতে শেষ হয়েছে। নতুন জায়গায় নতুন করে শুরু করার সময় যাঁরা আমাকে এত শক্তি জুগিয়েছেন, তাঁদের সবাইকে বিশেষ ধন্যবাদ।",
+      "আশা করি ২০২৭ সাল আমাদের সবার জন্য আরও একটু সহৃদয়তা নিয়ে আসবে, আর এমন এক পৃথিবী গড়ে উঠবে যেখানে আমরা শান্তিতে মিলেমিশে থাকব এবং একে অপরের খেয়াল রাখব। নতুন বছরের অনেক শুভেচ্ছা, আর বরাবরের মতোই, আন্তরিক ধন্যবাদ।",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "af",
+    lang: "af",
+    label: "Afrikaans",
+    vertical: false,
+    title: "Gelukkige Nuwejaar",
+    sub: "2027",
+    zodiac: "Jaar van die Skaap",
+    heading: "Beste wense",
+    body: [
+      "Baie dankie vir al julle hulp die afgelope jaar. Danksy julle kon ek 2026 rustig en veilig afsluit. ’n Spesiale dankie aan almal wat my soveel krag gegee het toe ek op ’n nuwe plek ’n nuwe begin gemaak het.",
+      "Ek hoop 2027 bring vir ons almal ’n bietjie meer vriendelikheid, en ’n wêreld waar ons in vrede saamleef en na mekaar omsien. Ek wens julle ’n gelukkige nuwe jaar toe, en soos altyd, baie dankie.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "id",
+    lang: "id",
+    label: "Bahasa Indonesia",
+    vertical: false,
+    title: "Selamat Tahun Baru",
+    sub: "2027",
+    zodiac: "Tahun Domba",
+    heading: "Salam Hangat",
+    body: [
+      "Terima kasih atas semua bantuan Anda selama setahun ini. Berkat Anda semua, 2026 berakhir dengan selamat dan tenang. Terima kasih khusus kepada semua yang memberi saya begitu banyak kekuatan saat memulai lembaran baru di tempat baru.",
+      "Semoga 2027 membawa lebih banyak kebaikan bagi kita semua, dan dunia tempat kita hidup damai dan saling peduli. Selamat Tahun Baru, dan seperti biasa, terima kasih.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "tet",
+    lang: "tet",
+    label: "Tetun",
+    vertical: false,
+    title: "Feliz Tinan Foun",
+    sub: "2027",
+    zodiac: "Tinan Bibi-Malae",
+    heading: "Hakuak boot ba imi",
+    body: [
+      "Obrigadu barak ba imi-nia ajuda tomak iha tinan ne’ebé foin liu. Tanba imi, tinan 2026 remata ho di’ak no hakmatek. Obrigadu espesiál ba ema hotu ne’ebé fó forsa boot mai ha’u bainhira ha’u hahú fali iha fatin foun.",
+      "Ha’u hein katak 2027 sei lori laran-di’ak liután mai ita hotu, no mundu ida ne’ebé ita moris hamutuk ho dame no tau matan ba malu. Feliz Tinan Foun, no hanesan baibain, obrigadu barak.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "pt",
+    lang: "pt",
+    label: "Português",
+    vertical: false,
+    title: "Feliz Ano Novo",
+    sub: "2027",
+    zodiac: "Ano da Ovelha",
+    heading: "Com os melhores votos",
+    body: [
+      "Agradeço de coração toda a ajuda que me deram ao longo deste ano: graças a vocês, 2026 terminou em paz e tranquilidade. Um agradecimento muito especial a todas as pessoas que me deram tanta força quando recomecei num lugar novo.",
+      "Espero que 2027 traga a todos nós um pouco mais de bondade, e um mundo em que vivamos juntos em paz e cuidemos uns dos outros. Desejo a todos um feliz Ano Novo e, como sempre, muito agradeço.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "ps",
+    lang: "ps",
+    label: "پښتو",
+    vertical: false,
+    rtl: true,
+    title: "نوی کال مو مبارک",
+    sub: "۲۰۲۷",
+    zodiac: "د پسه کال",
+    heading: "د نوي کال نېکې هیلې",
+    body: [
+      "په تېر کال کې ستاسو د هرې مرستې ډېره مننه. ستاسو له برکته ۲۰۲۶ کال په خیر او سکون تېر شو. له ټولو هغو کسانو ځانګړې مننه چې په نوي ځای کې د نوي پیل پر مهال یې ما ته دومره ځواک راکړ.",
+      "هیله لرم چې ۲۰۲۷ کال موږ ټولو ته لږ نوره مهرباني راوړي، او داسې نړۍ ولرو چې پکې په سوله کې یوځای ژوند وکړو او د یو بل خیال وساتو. نوی کال مو مبارک شه، او د تل په څېر، له زړه مننه.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "bo",
+    lang: "bo",
+    label: "བོད་ཡིག",
+    vertical: false,
+    // U+0F0C, the non-breaking tsheg, inside the words: no line break there.
+    title: "ལོ༌གསར་བཀྲ༌ཤིས་བདེ༌ལེགས།",
+    sub: "༢༠༢༧",
+    zodiac: "ལུག་ལོ།",
+    heading: "སྙིང་ཐག་པའི་སྨོན་འདུན།",
+    body: [
+      "འདས་པའི་ལོ་གཅིག་རིང་ཁྱེད་རྣམས་ཀྱིས་རོགས་རམ་གནང་བར་ཐུགས་རྗེ་ཆེ་ཞུ། ཁྱེད་རྣམས་ཀྱི་བཀའ་དྲིན་ལ་བརྟེན་ནས་ཕྱི་ལོ་༢༠༢༦་བདེ་འཇགས་དང་ཞི་བདེའི་ངང་མཇུག་བསྒྲིལ་སོང་། ས་གནས་གསར་པར་འགོ་གསར་པ་འཛུགས་སྐབས་ང་ལ་སེམས་ཤུགས་ཆེན་པོ་གནང་མཁན་ཡོངས་ལ་དམིགས་བསལ་ཐུགས་རྗེ་ཆེ་ཞུ།",
+      "ཕྱི་ལོ་༢༠༢༧་ནང་ང་ཚོ་ཚང་མར་བྱམས་བརྩེ་སྔར་ལས་མང་བ་ཡོང་བ་དང་། ཞི་བདེའི་ངང་མཉམ་དུ་གནས་ནས་ཕན་ཚུན་ལ་ལྟ་སྐྱོང་བྱེད་པའི་འཇིག་རྟེན་ཞིག་ཡོང་བའི་རེ་བ་ཡོད། ལོ་གསར་བཀྲ་ཤིས་བདེ་ལེགས་ཞུ། རྟག་པར་བཞིན་ཐུགས་རྗེ་ཆེ།",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -254,7 +378,7 @@ const segs = (text: string, c: Card): Seg[] => {
          in the corner, horizontally and in vertical setting alike. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" />
     <!-- Same kit as BaseLayout. Every language's card is in the static HTML
          (only the chosen one is shown), so the kit's subsetter sees all the
          CJK text up front rather than text injected after load. -->
@@ -324,25 +448,40 @@ const segs = (text: string, c: Card): Seg[] => {
                     <div class="cover">
                       {/* Outside of the cover. */}
                       <div class="panel cover-front">
+                        {/* One sun under both faces, so it can travel between them. */}
+                        <span class="sun"></span>
                         {/* Shown while the card lies landscape; counter-rotated
                             so it reads upright until the card turns. */}
                         <div class="face-land" aria-hidden="true">
                           <div class="frame"></div>
-                          <span class="sun"></span>
                           <p class="land-title">{c.title}</p>
                           <p class="land-sub">{c.sub}</p>
                           <div class="waves"></div>
                         </div>
                         <div class="face-port">
                           <div class="frame"></div>
-                          <span class="sun"></span>
                           <h1 class="port-title">{c.title}</h1>
                           <p class="port-sub">{segs(c.sub, c).map((x) => (x.cls ? <span class={x.cls}>{x.t}</span> : x.t))}</p>
                         </div>
                       </div>
-                      {/* Inside of the cover: the ornament page. */}
+                      {/* Inside of the cover: the photo gallery, over the seal. */}
                       <div class="panel cover-back">
                         <div class="waves full"></div>
+                        <div class="gallery" data-lightbox-gallery>
+                          {photos.map((ph) => (
+                            <button
+                              type="button"
+                              class:list={["shot", ph.shape]}
+                              data-pswp-src={ph.fullSrc}
+                              data-pswp-width={ph.fullWidth}
+                              data-pswp-height={ph.fullHeight}
+                              data-cropped="true"
+                            >
+                              <Image src={ph.metadata} alt={ph.alt} widths={[360, 720, 1080]} sizes="(max-width: 640px) 74vw, 440px" loading="eager" />
+                              <em class="caption" lang="en" dir="ltr" aria-hidden="true" set:html={ph.caption} />
+                            </button>
+                          ))}
+                        </div>
                         <div class="seal" aria-hidden="true">未</div>
                         <p class="zodiac">{c.zodiac}</p>
                       </div>
@@ -369,6 +508,7 @@ const segs = (text: string, c: Card): Seg[] => {
         <a href="/">Home</a>
       </nav>
     </main>
+    <Lightbox />
 
     <script>
       const picker = document.getElementById("picker")!;
@@ -426,7 +566,7 @@ const segs = (text: string, c: Card): Seg[] => {
 
         // On small screens the open card shows one page at a time, so it
         // reads in order: the card follows the cover as it opens, onto the
-        // first inside page (the seal), holds there, then slides on to the
+        // first inside page (the gallery), holds there, then slides on to the
         // message, which only then appears.
         const onePage = narrow.matches;
         let t = 60; // let the reset paint before the first transition
@@ -462,7 +602,7 @@ const segs = (text: string, c: Card): Seg[] => {
       }
 
       // One page at a time on small screens. Horizontal cards open with the
-      // cover to the left, so the left page is the seal and the right one
+      // cover to the left, so the left page is the gallery and the right one
       // the message; vertical cards are the mirror image.
       function leftIsSeal(card: HTMLElement) {
         return !card.classList.contains("is-vertical") && !card.classList.contains("is-rtl");
@@ -492,23 +632,32 @@ const segs = (text: string, c: Card): Seg[] => {
       // Safari doesn't cancel mid-swipe as it may pointer events; pointer
       // events serve the mouse and pen.
       const main = document.querySelector<HTMLElement>(".nenga-main")!;
-      let start: { x: number; y: number } | null = null;
+      let start: { x: number; y: number; onPhoto: boolean } | null = null;
+      let swallowClick = false; // the gesture was a swipe: don't also open the photo
       function gestureStart(target: EventTarget | null, x: number, y: number) {
-        const onButton = (target as Element | null)?.closest?.("button, a");
-        start = current && narrow.matches && !onButton ? { x, y } : null;
+        swallowClick = false;
+        const button = (target as Element | null)?.closest?.("button, a");
+        // The photos are buttons too, but fill their page: swipes start there.
+        const onPhoto = !!button?.matches(".shot");
+        start = current && narrow.matches && (!button || onPhoto) ? { x, y, onPhoto } : null;
       }
       function gestureEnd(x: number, y: number) {
         if (!start) return;
         const dx = x - start.x;
         const dy = y - start.y;
+        const { onPhoto } = start;
         start = null;
         // With the menu out, a touch on the card just puts it away.
         if (controls.classList.contains("menu-open")) {
           setMenu(false);
+          swallowClick = onPhoto;
           return;
         }
-        if (Math.hypot(dx, dy) < 24) toggleSide(); // tap, allowing for a finger's wobble
-        else if (Math.abs(dx) > Math.abs(dy)) {
+        const tap = Math.hypot(dx, dy) < 24; // allowing for a finger's wobble
+        swallowClick = onPhoto && !tap;
+        if (tap) {
+          if (!onPhoto) toggleSide(); // on a photo, the click opens it instead
+        } else if (Math.abs(dx) > Math.abs(dy)) {
           // Finger moving right pulls the left page into view, and vice versa.
           showSide(dx > 0 ? "left" : "right");
         }
@@ -519,7 +668,11 @@ const segs = (text: string, c: Card): Seg[] => {
         else start = null; // a second finger: not a tap or swipe
       }, { passive: true });
       main.addEventListener("touchmove", (e) => {
-        if (start && e.cancelable) e.preventDefault(); // keep Safari from scrolling instead
+        if (!start || !e.cancelable) return;
+        // On a photo, let a wobbly tap be: cancelling it would lose the click.
+        const t = e.touches[0];
+        if (start.onPhoto && Math.hypot(t.clientX - start.x, t.clientY - start.y) < 10) return;
+        e.preventDefault(); // keep Safari from scrolling instead
       }, { passive: false });
       main.addEventListener("touchend", (e) => {
         const t = e.changedTouches[0];
@@ -532,6 +685,11 @@ const segs = (text: string, c: Card): Seg[] => {
       main.addEventListener("pointerup", (e) => {
         if (e.pointerType !== "touch") gestureEnd(e.clientX, e.clientY);
       });
+      main.addEventListener("click", (e) => {
+        // detail is 0 for a click made from the keyboard, never part of a swipe.
+        if (swallowClick && e.detail > 0 && (e.target as Element).closest(".shot")) e.stopPropagation();
+        swallowClick = false;
+      }, { capture: true });
       pager.addEventListener("click", (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-side]");
         if (btn) showSide(btn.dataset.side as "left" | "right");
@@ -639,6 +797,9 @@ const segs = (text: string, c: Card): Seg[] => {
   }
 
   /* ---------- language picker ---------- */
+  /* The page is clipped for the card's sake; a list taller than the screen
+     still has to scroll. */
+  .nenga-page:has(.stage[hidden]) { overflow: hidden auto; }
   .picker {
     display: flex;
     flex-direction: column;
@@ -696,8 +857,11 @@ const segs = (text: string, c: Card): Seg[] => {
   .picker-btn:lang(hi) { font-family: linotype-devanagari, serif; font-size: 1.3rem; }
   .picker-btn:lang(ar) { font-family: adobe-naskh, "Noto Naskh Arabic", serif; font-size: 1.25rem; }
   .picker-btn:lang(ur) { font-family: "Noto Nastaliq Urdu", serif; font-size: 1.15rem; line-height: 1.6; }
+  .picker-btn:lang(bn) { font-family: "Noto Serif Bengali", serif; }
+  .picker-btn:lang(ps) { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; }
+  .picker-btn:lang(bo) { font-family: "Noto Serif Tibetan", serif; }
   /* Adobe Caslon's ascent/descent sit its glyphs high in a centred line box. */
-  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es)) { padding-top: 0.2em; }
+  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es), :lang(af), :lang(id), :lang(tet), :lang(pt)) { padding-top: 0.2em; }
   .picker-btn:hover,
   .picker-btn:focus-visible {
     transform: translateY(-2px);
@@ -707,7 +871,9 @@ const segs = (text: string, c: Card): Seg[] => {
   }
 
   @media (max-width: 52rem) {
-    .picker-list { grid-template-columns: repeat(2, 9rem); }
+    .picker { gap: 2rem; }
+    .picker-list { grid-template-columns: repeat(2, 9rem); gap: 0.55rem 0.8rem; }
+    .picker-btn { height: 2.7rem; }
   }
 
   /* ---------- stage & the card's wrappers ----------
@@ -830,10 +996,62 @@ const segs = (text: string, c: Card): Seg[] => {
     pointer-events: none;
   }
 
+  /* In the middle of the landscape face; as the card turns upright it moves,
+     in step with the turn (.rot), to its place at the top of the cover. */
   .sun {
+    --sun-top: 13cqh; /* where it ends up */
     position: absolute;
+    width: 46cqw;
+    height: 46cqw;
+    top: calc(50cqh - 23cqw);
+    left: 27cqw;
+    opacity: 0.92;
+    transition: transform 1.1s cubic-bezier(0.6, 0, 0.25, 1);
     border-radius: 50%;
     background: radial-gradient(circle at 40% 38%, #e0533f, var(--vermilion) 70%);
+  }
+  .is-vertical .sun { --sun-top: 9cqh; }
+  .is-upright .sun { transform: translateY(calc(var(--sun-top) + 23cqw - 50cqh)); }
+
+  /* A photo, cropped to its box, with its caption at the bottom right. */
+  .shot {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: hidden;
+    border-radius: 1px;
+    cursor: zoom-in;
+  }
+  .shot:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+  /* Not reachable by keyboard until the card is open. */
+  .nenga:not(.is-open) .shot { visibility: hidden; }
+  /* The enlarged photo's caption, whatever language the card is in. */
+  :global(.nenga-page .pswp__dynamic-caption),
+  :global(.nenga-page .pswp__dynamic-caption *) { font-family: adobe-caslon-pro, et-book, serif; }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+  }
+  .caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 4cqmin 1.6cqmin 0.9cqmin;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    color: #fff;
+    font-family: adobe-caslon-pro, et-book, serif;
+    font-size: max(2.7cqmin, 8px); /* legible on short screens */
+    font-style: italic;
+    line-height: 1.2;
+    text-align: right;
+    text-wrap: balance; /* the longer ones take two lines on a phone */
   }
 
   /* Seigaiha, the overlapping-wave pattern, after Lea Verou's CSS3 patterns
@@ -880,16 +1098,8 @@ const segs = (text: string, c: Card): Seg[] => {
     justify-content: center;
     gap: 3cqh;
     transition: opacity 0.6s ease 0.15s;
-    background: var(--paper);
   }
   .is-upright .face-land { opacity: 0; }
-
-  .face-land .sun {
-    width: 16cqh;
-    height: 16cqh;
-    top: 14cqh;
-    left: 14cqw;
-  }
 
   .land-title {
     margin: 0;
@@ -902,8 +1112,11 @@ const segs = (text: string, c: Card): Seg[] => {
   .land-sub {
     margin: 0;
     font-size: 5.5cqh !important;
+    line-height: 1.2;
     color: var(--vermilion);
-    position: relative;
+    /* Below the sun: red on red would not read. */
+    position: absolute;
+    top: 75cqh;
     z-index: 1;
   }
 
@@ -920,14 +1133,6 @@ const segs = (text: string, c: Card): Seg[] => {
     transition: opacity 0.7s ease 0.5s;
   }
   .is-upright .face-port { opacity: 1; }
-
-  .face-port .sun {
-    width: 46cqw;
-    height: 46cqw;
-    top: 13cqh;
-    left: 27cqw;
-    opacity: 0.92;
-  }
 
   .port-title {
     position: relative;
@@ -964,35 +1169,48 @@ const segs = (text: string, c: Card): Seg[] => {
     align-self: flex-end;
     margin-bottom: 14cqh;
   }
-  .is-vertical .face-port .sun { top: 9cqh; }
 
-  /* ---------- inside: ornament page ---------- */
+  /* ---------- inside: gallery page ---------- */
   .cover-back {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6cqh;
+    /* Not cqw: this is the container itself, so that would be the viewport. */
+    gap: calc(var(--w) * 0.025);
   }
+  /* Rows of two, the tall photo spanning two of them, and a wide one last. */
+  .gallery {
+    position: relative;
+    direction: ltr;
+    display: grid;
+    grid-template-columns: repeat(2, 41cqw);
+    grid-template-rows: repeat(3, 24cqw) 35cqw;
+    gap: 2cqw;
+  }
+  .gallery .tall { grid-row: span 2; }
+  .gallery .wide { grid-column: span 2; }
   .seal {
     position: relative;
-    width: 42cqw;
-    height: 42cqw;
+    width: 12cqw;
+    height: 12cqw;
+    margin-top: 1cqw;
     display: grid;
     place-items: center;
     background: var(--vermilion);
     color: var(--paper);
     font-family: fot-tsukuaoldmin-pr6n, "local-serif-ja-b", "source-han-serif-sc", serif;
     font-weight: 700;
-    font-size: 30cqw;
+    font-size: 8.5cqw;
     line-height: 1;
     border-radius: 6%;
-    box-shadow: inset 0 0 0 1.4cqw var(--vermilion), inset 0 0 0 2.2cqw var(--paper);
+    box-shadow: inset 0 0 0 0.4cqw var(--vermilion), inset 0 0 0 0.7cqw var(--paper);
   }
   .zodiac {
     position: relative;
     margin: 0;
-    font-size: 5.5cqw !important;
+    font-size: 4cqw !important;
+    line-height: 1.4;
   }
 
   /* ---------- inside: message page ---------- */
@@ -1050,7 +1268,27 @@ const segs = (text: string, c: Card): Seg[] => {
   /* The site's :lang(hi) rule already sets this on every element; here for
      the card as a whole. */
   .lang-hi { font-family: linotype-devanagari, adobe-caslon-pro, serif; }
-  .lang-es { font-family: adobe-caslon-pro, et-book, "Times New Roman", serif; }
+  .lang-es,
+  .lang-af,
+  .lang-id,
+  .lang-tet,
+  .lang-pt { font-family: adobe-caslon-pro, et-book, "Times New Roman", serif; }
+  .lang-bn,
+  .lang-bn :is(p, h1, h2, span) { font-family: "Noto Serif Bengali", adobe-caslon-pro, serif; }
+  .lang-bn .msg-sign { font-family: adobe-caslon-pro, serif; }
+  /* Noto Naskh rather than Adobe's: it is known to have the Pashto letters. */
+  .lang-ps,
+  .lang-ps :is(p, h1, h2, span) { font-family: "Noto Naskh Arabic", adobe-caslon-pro, serif; }
+  .lang-ps :is(.port-title, .land-title, .msg-heading, .zodiac) { line-height: 1.7; }
+  .lang-ps .msg-body { line-height: 1.9; }
+  /* Tibetan stacks downwards, so it needs taller lines. */
+  .lang-bo,
+  .lang-bo :is(p, h1, h2, span) { font-family: "Noto Serif Tibetan", serif; }
+  .lang-bo :is(.port-title, .land-title, .msg-heading, .zodiac) { line-height: 1.6; }
+  .lang-bo .land-title { font-size: 11cqh !important; }
+  .lang-bo .msg-heading { font-size: 6.5cqw !important; }
+  .lang-bo .msg-body { font-size: 4cqw !important; line-height: 1.9; }
+  .lang-bo .msg-sign { font-family: adobe-caslon-pro, serif; }
   .lang-ar,
   .lang-ar :is(p, h1, h2, span) {
     font-family: adobe-naskh, "Noto Naskh Arabic", adobe-caslon-pro, serif;
@@ -1145,6 +1383,13 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-hi .port-title,
   .lang-es .port-title,
   .lang-ar .port-title,
+  .lang-bn .port-title,
+  .lang-af .port-title,
+  .lang-id .port-title,
+  .lang-tet .port-title,
+  .lang-pt .port-title,
+  .lang-ps .port-title,
+  .lang-bo .port-title,
   .lang-ur .port-title {
     font-weight: 400;
     font-style: italic;
@@ -1158,9 +1403,14 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-fr .land-title,
   .lang-de .land-title,
   .lang-nl .land-title,
+  .lang-af .land-title,
+  .lang-id .land-title,
+  .lang-tet .land-title,
+  .lang-pt .land-title,
   .lang-es .land-title { font-weight: 400; font-style: italic; }
-  /* Devanagari and Arabic script have no italic: upright titles. */
-  :is(.lang-hi, .lang-ar, .lang-ur) .port-title { font-style: normal; }
+  .lang-bo .port-title { font-size: 10cqw !important; }
+  /* Devanagari, Bengali, Tibetan and Arabic script have no italic: upright titles. */
+  :is(.lang-hi, .lang-bn, .lang-ar, .lang-ur, .lang-ps, .lang-bo) .port-title { font-style: normal; }
 
   /* ---------- controls ---------- */
   .controls {
@@ -1264,6 +1514,9 @@ const segs = (text: string, c: Card): Seg[] => {
     }
     .controls.menu-open > :nth-child(3) { transition-delay: 0.04s; }
     .controls.menu-open > :nth-child(4) { transition-delay: 0.08s; }
+
+    /* The page is small here, so its captions are set larger. */
+    .caption { font-size: 3.5cqmin; }
 
     /* Just under the card: it is centred in the viewport, so its bottom
        edge is half the viewport plus half its height. */

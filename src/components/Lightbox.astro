@@ -26,6 +26,8 @@ import "photoswipe-dynamic-caption-plugin/photoswipe-dynamic-caption-plugin.css"
     if (element.tagName === "FIGURE") {
       return element.querySelector("figcaption")?.innerHTML ?? "";
     }
+    const caption = element.querySelector(".caption");
+    if (caption) return caption.innerHTML;
     const clone = element.cloneNode(true) as HTMLElement;
     clone.querySelectorAll("img, br, label, input").forEach((el) => el.remove());
     return clone.innerHTML.trim();
@@ -87,6 +89,13 @@ import "photoswipe-dynamic-caption-plugin/photoswipe-dynamic-caption-plugin.css"
 
   function init() {
     destroy();
+
+    // Galleries outside an article opt in with `data-lightbox-gallery`; their
+    // items carry the same `data-pswp-*` attributes as <Figure>.
+    const optedIn = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-lightbox-gallery]"),
+    );
+    if (optedIn.length) instances.push(createLightbox(optedIn, "[data-pswp-src]"));
 
     const article = document.querySelector("article");
     if (!article) return;
