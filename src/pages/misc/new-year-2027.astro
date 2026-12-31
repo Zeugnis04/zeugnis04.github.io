@@ -340,6 +340,67 @@ const cards: Card[] = [
     ],
     sign: "Yeongbin Kwon",
   },
+  {
+    code: "lg",
+    lang: "lg",
+    label: "Luganda",
+    vertical: false,
+    title: "Mukulike Omwaka Omuggya",
+    sub: "2027",
+    zodiac: "Omwaka gw’Endiga",
+    heading: "Omwaka Omulungi",
+    body: [
+      "Mwebale nnyo obuyambi bwonna bwe mwampa mu mwaka oguwedde. Olw’okubeera mmwe, omwaka 2026 guweddeko bulungi era mu mirembe. Okwebaza okw’enjawulo kugenda eri bonna abampa amaanyi amangi bwe nnali ntandika obupya mu kifo ekipya.",
+      "Nsuubira nti omwaka 2027 gunaatuleetera ffenna ekisa ekisingako, n’ensi mwe tubeera awamu mu mirembe era nga buli omu afaayo ku munne. Mbaagaliza omwaka omuggya ogw’essanyu, era nga bulijjo, mwebale nnyo.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "sw",
+    lang: "sw",
+    label: "Kiswahili",
+    vertical: false,
+    title: "Heri ya Mwaka Mpya",
+    sub: "2027",
+    zodiac: "Mwaka wa Kondoo",
+    heading: "Salamu za Heri",
+    body: [
+      "Asanteni sana kwa msaada wenu wote katika mwaka uliopita. Kwa sababu yenu, mwaka 2026 umemalizika salama na kwa amani. Shukrani za pekee kwa wote walionipa nguvu nyingi nilipokuwa nikianza upya mahali papya.",
+      "Natumaini mwaka 2027 utatuletea sote wema zaidi kidogo, na ulimwengu ambao tunaishi pamoja kwa amani na kujaliana. Nawatakia heri ya Mwaka Mpya, na kama kawaida, asanteni sana.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "mn",
+    lang: "mn",
+    label: "Монгол",
+    vertical: false,
+    title: "Шинэ жилийн мэнд хүргэе",
+    sub: "2027",
+    zodiac: "Хонин жил",
+    heading: "Чин сэтгэлийн мэндчилгээ",
+    body: [
+      "Өнгөрсөн жилийн турш тусалж дэмжсэн та бүхэндээ баярлалаа. Та бүхний ачаар 2026 он амар тайван өндөрлөлөө. Шинэ газар шинээр гараагаа эхлэхэд минь их хүч өгсөн бүх хүнд онцгойлон талархаж байна.",
+      "2027 он бид бүхэнд арай илүү сайхан сэтгэлийг авчирч, бид эв найрамдалтай хамт амьдарч, бие биедээ анхаарал халамж тавьдаг ертөнц болоосой гэж хүсэж байна. Шинэ жилийн мэнд хүргэе, үргэлж баярлалаа.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "am",
+    lang: "am",
+    label: "አማርኛ",
+    vertical: false,
+    title: "መልካም አዲስ ዓመት",
+    sub: "2027",
+    zodiac: "የበግ ዓመት",
+    heading: "መልካም ምኞት",
+    // እ.ኤ.አ. marks the year as Gregorian: Ethiopia's own calendar differs.
+    body: [
+      "ባለፈው ዓመት ላደረጋችሁልኝ እገዛ ሁሉ በጣም አመሰግናለሁ። በእናንተ እርዳታ እ.ኤ.አ. 2026 በሰላም ተጠናቀቀ። በአዲስ ቦታ አዲስ ሕይወት ስጀምር ትልቅ ብርታት ለሰጣችሁኝ ሁሉ ልዩ ምስጋናዬን አቀርባለሁ።",
+      "እ.ኤ.አ. 2027 ለሁላችንም ትንሽ ተጨማሪ ደግነትን፣ እንዲሁም በሰላም አብረን የምንኖርባትንና እርስ በርስ የምንተሳሰብባትን ዓለም እንዲያመጣልን እመኛለሁ። መልካም አዲስ ዓመት፣ እንደ ሁልጊዜውም ከልብ አመሰግናለሁ።",
+    ],
+    sign: "Yeongbin Kwon",
+  },
 ];
 
 // Text runs for vertical setting. Western digit runs are marked to stand
@@ -378,7 +439,7 @@ const segs = (text: string, c: Card): Seg[] => {
          in the corner, horizontally and in vertical setting alike. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" />
     <!-- Same kit as BaseLayout. Every language's card is in the static HTML
          (only the chosen one is shown), so the kit's subsetter sees all the
          CJK text up front rather than text injected after load. -->
@@ -859,9 +920,11 @@ const segs = (text: string, c: Card): Seg[] => {
   .picker-btn:lang(ur) { font-family: "Noto Nastaliq Urdu", serif; font-size: 1.15rem; line-height: 1.6; }
   .picker-btn:lang(bn) { font-family: "Noto Serif Bengali", serif; }
   .picker-btn:lang(ps) { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; }
+  .picker-btn:lang(mn) { font-family: "EB Garamond", serif; }
+  .picker-btn:lang(am) { font-family: "Noto Serif Ethiopic", serif; font-size: 1.05rem; }
   .picker-btn:lang(bo) { font-family: "Noto Serif Tibetan", serif; }
   /* Adobe Caslon's ascent/descent sit its glyphs high in a centred line box. */
-  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es), :lang(af), :lang(id), :lang(tet), :lang(pt)) { padding-top: 0.2em; }
+  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es), :lang(af), :lang(id), :lang(tet), :lang(pt), :lang(lg), :lang(sw)) { padding-top: 0.2em; }
   .picker-btn:hover,
   .picker-btn:focus-visible {
     transform: translateY(-2px);
@@ -1272,7 +1335,21 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-af,
   .lang-id,
   .lang-tet,
+  .lang-lg,
+  .lang-sw,
   .lang-pt { font-family: adobe-caslon-pro, et-book, "Times New Roman", serif; }
+  /* Caslon has no Cyrillic; EB Garamond has it, with Mongolian's ө and ү. */
+  .lang-mn,
+  .lang-mn :is(p, h1, h2, span) { font-family: "EB Garamond", "Times New Roman", serif; }
+  .lang-mn .msg-sign { font-family: adobe-caslon-pro, serif; }
+  .lang-am,
+  .lang-am :is(p, h1, h2, span) { font-family: "Noto Serif Ethiopic", adobe-caslon-pro, serif; }
+  .lang-am .msg-heading { font-style: normal; }
+  .lang-am .msg-body { font-size: 4cqw !important; line-height: 1.85; }
+  .lang-am .msg-sign { font-family: adobe-caslon-pro, serif; }
+  /* Long titles: kept to one line inside the landscape frame. */
+  :is(.lang-lg, .lang-mn) .land-title { font-size: 10.5cqh !important; }
+  .lang-mn .msg-heading { font-size: 6.2cqw !important; }
   .lang-bn,
   .lang-bn :is(p, h1, h2, span) { font-family: "Noto Serif Bengali", adobe-caslon-pro, serif; }
   .lang-bn .msg-sign { font-family: adobe-caslon-pro, serif; }
@@ -1388,6 +1465,10 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-id .port-title,
   .lang-tet .port-title,
   .lang-pt .port-title,
+  .lang-lg .port-title,
+  .lang-sw .port-title,
+  .lang-mn .port-title,
+  .lang-am .port-title,
   .lang-ps .port-title,
   .lang-bo .port-title,
   .lang-ur .port-title {
@@ -1407,10 +1488,13 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-id .land-title,
   .lang-tet .land-title,
   .lang-pt .land-title,
+  .lang-lg .land-title,
+  .lang-sw .land-title,
+  .lang-mn .land-title,
   .lang-es .land-title { font-weight: 400; font-style: italic; }
   .lang-bo .port-title { font-size: 10cqw !important; }
-  /* Devanagari, Bengali, Tibetan and Arabic script have no italic: upright titles. */
-  :is(.lang-hi, .lang-bn, .lang-ar, .lang-ur, .lang-ps, .lang-bo) .port-title { font-style: normal; }
+  /* Devanagari, Bengali, Tibetan, Ethiopic and Arabic script have no italic: upright titles. */
+  :is(.lang-hi, .lang-bn, .lang-ar, .lang-ur, .lang-ps, .lang-bo, .lang-am) .port-title { font-style: normal; }
 
   /* ---------- controls ---------- */
   .controls {
