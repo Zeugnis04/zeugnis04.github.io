@@ -401,6 +401,53 @@ const cards: Card[] = [
     ],
     sign: "Yeongbin Kwon",
   },
+  {
+    code: "fa",
+    lang: "fa",
+    label: "فارسی",
+    vertical: false,
+    rtl: true,
+    title: "سال نو مبارک",
+    sub: "۲۰۲۷",
+    zodiac: "سال گوسفند",
+    heading: "با بهترین آرزوها",
+    // میلادی marks the year as Gregorian: the Iranian year turns at Nowruz.
+    body: [
+      "از همهٔ کمک‌هایتان در سال گذشته بسیار سپاسگزارم. به لطف شما، سال ۲۰۲۶ میلادی به سلامتی و در آرامش به پایان رسید. سپاس ویژه از همهٔ کسانی که هنگام شروعی تازه در جایی تازه، این‌همه به من نیرو دادند.",
+      "امیدوارم سال ۲۰۲۷ برای همهٔ ما اندکی مهربانی بیشتر به همراه بیاورد، و جهانی که در آن در صلح کنار هم زندگی کنیم و هوای یکدیگر را داشته باشیم. سال نو میلادی مبارک، و مثل همیشه، از شما سپاسگزارم.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "ka",
+    lang: "ka",
+    label: "ქართული",
+    vertical: false,
+    title: "გილოცავთ ახალ წელს",
+    sub: "2027",
+    zodiac: "ცხვრის წელი",
+    heading: "საუკეთესო სურვილებით",
+    body: [
+      "დიდი მადლობა გასული წლის განმავლობაში გაწეული დახმარებისთვის. თქვენი წყალობით 2026 წელი მშვიდად და უსაფრთხოდ დასრულდა. განსაკუთრებული მადლობა ყველას, ვინც ამხელა ძალა მომცა, როცა ახალ ადგილას ყველაფერს თავიდან ვიწყებდი.",
+      "იმედი მაქვს, 2027 წელი ყველა ჩვენგანს ცოტა მეტ სიკეთეს მოგვიტანს და ვიცხოვრებთ სამყაროში, სადაც მშვიდობიანად ვართ ერთად და ერთმანეთზე ვზრუნავთ. გილოცავთ ახალ წელს და, როგორც ყოველთვის, დიდ მადლობას გიხდით.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "hy",
+    lang: "hy",
+    label: "Հայերեն",
+    vertical: false,
+    title: "Շնորհավոր Նոր տարի",
+    sub: "2027",
+    zodiac: "Ոչխարի տարի",
+    heading: "Ջերմ մաղթանքներ",
+    body: [
+      "Շնորհակալություն անցած տարվա ընթացքում ցուցաբերած ողջ օգնության համար։ Ձեր շնորհիվ 2026 թվականն ավարտվեց ապահով և խաղաղ։ Առանձնահատուկ շնորհակալություն բոլոր նրանց, ովքեր ինձ այդքան ուժ տվեցին, երբ նոր վայրում նոր սկիզբ էի դնում։",
+      "Հուսով եմ՝ 2027 թվականը բոլորիս մի փոքր ավելի շատ բարություն կբերի, և մենք կապրենք մի աշխարհում, որտեղ խաղաղ ենք միասին և հոգ ենք տանում միմյանց մասին։ Շնորհավոր Նոր տարի, և, ինչպես միշտ, շնորհակալ եմ։",
+    ],
+    sign: "Yeongbin Kwon",
+  },
 ];
 
 // Text runs for vertical setting. Western digit runs are marked to stand
@@ -439,7 +486,7 @@ const segs = (text: string, c: Card): Seg[] => {
          in the corner, horizontally and in vertical setting alike. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Serif+Georgian:wght@400;700&family=Noto+Serif+Armenian:wght@400;700&display=swap" />
     <!-- Same kit as BaseLayout. Every language's card is in the static HTML
          (only the chosen one is shown), so the kit's subsetter sees all the
          CJK text up front rather than text injected after load. -->
@@ -919,9 +966,11 @@ const segs = (text: string, c: Card): Seg[] => {
   .picker-btn:lang(ar) { font-family: adobe-naskh, "Noto Naskh Arabic", serif; font-size: 1.25rem; }
   .picker-btn:lang(ur) { font-family: "Noto Nastaliq Urdu", serif; font-size: 1.15rem; line-height: 1.6; }
   .picker-btn:lang(bn) { font-family: "Noto Serif Bengali", serif; }
-  .picker-btn:lang(ps) { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; }
+  .picker-btn:is(:lang(ps), :lang(fa)) { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; }
   .picker-btn:lang(mn) { font-family: "EB Garamond", serif; }
   .picker-btn:lang(am) { font-family: "Noto Serif Ethiopic", serif; font-size: 1.05rem; }
+  .picker-btn:lang(ka) { font-family: "Noto Serif Georgian", serif; font-size: 1.05rem; }
+  .picker-btn:lang(hy) { font-family: "Noto Serif Armenian", serif; font-size: 1.05rem; }
   .picker-btn:lang(bo) { font-family: "Noto Serif Tibetan", serif; }
   /* Adobe Caslon's ascent/descent sit its glyphs high in a centred line box. */
   .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es), :lang(af), :lang(id), :lang(tet), :lang(pt), :lang(lg), :lang(sw)) { padding-top: 0.2em; }
@@ -1348,16 +1397,27 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-am .msg-body { font-size: 4cqw !important; line-height: 1.85; }
   .lang-am .msg-sign { font-family: adobe-caslon-pro, serif; }
   /* Long titles: kept to one line inside the landscape frame. */
-  :is(.lang-lg, .lang-mn) .land-title { font-size: 10.5cqh !important; }
+  :is(.lang-lg, .lang-mn, .lang-ka, .lang-hy) .land-title { font-size: 10.5cqh !important; }
   .lang-mn .msg-heading { font-size: 6.2cqw !important; }
   .lang-bn,
   .lang-bn :is(p, h1, h2, span) { font-family: "Noto Serif Bengali", adobe-caslon-pro, serif; }
   .lang-bn .msg-sign { font-family: adobe-caslon-pro, serif; }
-  /* Noto Naskh rather than Adobe's: it is known to have the Pashto letters. */
-  .lang-ps,
-  .lang-ps :is(p, h1, h2, span) { font-family: "Noto Naskh Arabic", adobe-caslon-pro, serif; }
-  .lang-ps :is(.port-title, .land-title, .msg-heading, .zodiac) { line-height: 1.7; }
-  .lang-ps .msg-body { line-height: 1.9; }
+  .lang-ka,
+  .lang-ka :is(p, h1, h2, span) { font-family: "Noto Serif Georgian", adobe-caslon-pro, serif; }
+  .lang-hy,
+  .lang-hy :is(p, h1, h2, span) { font-family: "Noto Serif Armenian", adobe-caslon-pro, serif; }
+  /* Both set wide: smaller, so the message clears the signature. */
+  .lang-ka .msg-heading { font-size: 5.5cqw !important; }
+  .lang-hy .msg-heading { font-size: 6.2cqw !important; }
+  .lang-ka .msg-body { font-size: 3.5cqw !important; }
+  .lang-hy .msg-body { font-size: 3.65cqw !important; }
+  :is(.lang-ka, .lang-hy) .msg-sign { font-family: adobe-caslon-pro, serif; }
+  /* Noto Naskh rather than Adobe's: it is known to have the Pashto and
+     Persian letters. */
+  :is(.lang-ps, .lang-fa),
+  :is(.lang-ps, .lang-fa) :is(p, h1, h2, span) { font-family: "Noto Naskh Arabic", adobe-caslon-pro, serif; }
+  :is(.lang-ps, .lang-fa) :is(.port-title, .land-title, .msg-heading, .zodiac) { line-height: 1.7; }
+  :is(.lang-ps, .lang-fa) .msg-body { line-height: 1.9; }
   /* Tibetan stacks downwards, so it needs taller lines. */
   .lang-bo,
   .lang-bo :is(p, h1, h2, span) { font-family: "Noto Serif Tibetan", serif; }
@@ -1470,6 +1530,9 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-mn .port-title,
   .lang-am .port-title,
   .lang-ps .port-title,
+  .lang-fa .port-title,
+  .lang-ka .port-title,
+  .lang-hy .port-title,
   .lang-bo .port-title,
   .lang-ur .port-title {
     font-weight: 400;
@@ -1493,8 +1556,8 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-mn .land-title,
   .lang-es .land-title { font-weight: 400; font-style: italic; }
   .lang-bo .port-title { font-size: 10cqw !important; }
-  /* Devanagari, Bengali, Tibetan, Ethiopic and Arabic script have no italic: upright titles. */
-  :is(.lang-hi, .lang-bn, .lang-ar, .lang-ur, .lang-ps, .lang-bo, .lang-am) .port-title { font-style: normal; }
+  /* Devanagari, Bengali, Tibetan, Ethiopic, Georgian, Armenian and Arabic script have no italic: upright titles. */
+  :is(.lang-hi, .lang-bn, .lang-ar, .lang-ur, .lang-ps, .lang-bo, .lang-am, .lang-fa, .lang-ka, .lang-hy) .port-title { font-style: normal; }
 
   /* ---------- controls ---------- */
   .controls {
