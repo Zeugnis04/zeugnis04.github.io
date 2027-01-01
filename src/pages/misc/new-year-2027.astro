@@ -263,6 +263,23 @@ const cards: Card[] = [
     sign: "Yeongbin Kwon",
   },
   {
+    code: "he",
+    lang: "he",
+    label: "עברית",
+    vertical: false,
+    rtl: true,
+    title: "שנה טובה",
+    sub: "2027",
+    zodiac: "שנת הכבשה",
+    heading: "איחולים חמים",
+    // אזרחית marks the year as the civil one: the Jewish year turns at Rosh Hashanah.
+    body: [
+      "תודה לכם על כל העזרה בשנה שחלפה. בזכותכם הסתיימה שנת 2026 בשלום ובשלווה. תודה מיוחדת לכל מי שנתן לי כל כך הרבה כוח כשהתחלתי מחדש במקום חדש.",
+      "אני מקווה ששנת 2027 תביא לכולנו קצת יותר טוב לב, ועולם שבו נחיה יחד בשלום ונדאג זה לזה. שתהיה לכם שנה אזרחית טובה, ותודה, כמו תמיד.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
     code: "ar",
     lang: "ar",
     label: "العربية",
@@ -504,7 +521,7 @@ const segs = (text: string, c: Card): Seg[] => {
          in the corner, horizontally and in vertical setting alike. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Serif+Georgian:wght@400;700&family=Noto+Serif+Armenian:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Serif+Georgian:wght@400;700&family=Noto+Serif+Armenian:wght@400;700&family=Frank+Ruhl+Libre:wght@400;700&display=swap" />
     <!-- Same kit as BaseLayout. Every language's card is in the static HTML
          (only the chosen one is shown), so the kit's subsetter sees all the
          CJK text up front rather than text injected after load. -->
@@ -981,6 +998,7 @@ const segs = (text: string, c: Card): Seg[] => {
   /* Minion 3's Greek is drawn smaller than Caslon's Latin at the same size. */
   .picker-btn:lang(el) { font-family: minion-3, serif; font-size: 1.3rem; }
   .picker-btn:lang(hi) { font-family: linotype-devanagari, serif; font-size: 1.3rem; }
+  .picker-btn:lang(he) { font-family: "Frank Ruhl Libre", serif; font-size: 1.25rem; }
   .picker-btn:lang(ar) { font-family: adobe-naskh, "Noto Naskh Arabic", serif; font-size: 1.25rem; }
   .picker-btn:lang(ur) { font-family: "Noto Nastaliq Urdu", serif; font-size: 1.15rem; line-height: 1.6; }
   .picker-btn:lang(bn) { font-family: "Noto Serif Bengali", serif; }
@@ -1431,6 +1449,8 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-ka .msg-body { font-size: 3.5cqw !important; }
   .lang-hy .msg-body { font-size: 3.65cqw !important; }
   :is(.lang-ka, .lang-hy) .msg-sign { font-family: adobe-caslon-pro, serif; }
+  .lang-he,
+  .lang-he :is(p, h1, h2, span) { font-family: "Frank Ruhl Libre", adobe-caslon-pro, serif; }
   /* Noto Naskh rather than Adobe's: it is known to have the Pashto and
      Persian letters. */
   :is(.lang-ps, .lang-fa),
@@ -1544,6 +1564,7 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-hi .port-title,
   .lang-es .port-title,
   .lang-it .port-title,
+  .lang-he .port-title,
   .lang-ar .port-title,
   .lang-bn .port-title,
   .lang-af .port-title,
@@ -1582,8 +1603,8 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-it .land-title,
   .lang-es .land-title { font-weight: 400; font-style: italic; }
   .lang-bo .port-title { font-size: 10cqw !important; }
-  /* Devanagari, Bengali, Tibetan, Ethiopic, Georgian, Armenian and Arabic script have no italic: upright titles. */
-  :is(.lang-hi, .lang-bn, .lang-ar, .lang-ur, .lang-ps, .lang-bo, .lang-am, .lang-fa, .lang-ka, .lang-hy) .port-title { font-style: normal; }
+  /* Devanagari, Bengali, Tibetan, Ethiopic, Georgian, Armenian, Hebrew and Arabic script have no italic: upright titles. */
+  :is(.lang-hi, .lang-bn, .lang-ar, .lang-ur, .lang-ps, .lang-bo, .lang-am, .lang-fa, .lang-ka, .lang-hy, .lang-he) .port-title { font-style: normal; }
 
   /* ---------- controls ---------- */
   .controls {
