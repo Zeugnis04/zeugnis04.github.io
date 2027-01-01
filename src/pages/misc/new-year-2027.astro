@@ -33,6 +33,9 @@ type Card = {
   sign: string;
 };
 
+/* Picker order, five to a row on a wide screen: English and East Asia, then
+   roughly by region: Europe, the Caucasus, the Middle East, South Asia,
+   Tibet and Mongolia, Southeast Asia, Africa. */
 const cards: Card[] = [
   {
     code: "en",
@@ -110,36 +113,6 @@ const cards: Card[] = [
     sign: "權榮彬",
   },
   {
-    code: "el",
-    lang: "el",
-    label: "Ελληνικά",
-    vertical: false,
-    title: "Καλή Χρονιά",
-    sub: "2027",
-    zodiac: "Χρονιά του Προβάτου",
-    heading: "Χρόνια Πολλά",
-    body: [
-      "Σας ευχαριστώ για όλη τη βοήθειά σας τη χρονιά που πέρασε· χάρη σε εσάς, το 2026 έκλεισε ήρεμα και όμορφα. Ένα ιδιαίτερο ευχαριστώ σε όσους μου έδωσαν τόση δύναμη καθώς έκανα μια νέα αρχή σε έναν καινούριο τόπο.",
-      "Εύχομαι το 2027 να φέρει σε όλους μας λίγη περισσότερη καλοσύνη, και έναν κόσμο όπου ζούμε μαζί ειρηνικά και φροντίζουμε ο ένας τον άλλον. Καλή χρονιά, και σας ευχαριστώ, όπως πάντα.",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "fr",
-    lang: "fr",
-    label: "Français",
-    vertical: false,
-    title: "Bonne année",
-    sub: "2027",
-    zodiac: "Année du Mouton",
-    heading: "Meilleurs vœux",
-    body: [
-      "Merci pour toute l’aide que vous m’avez apportée cette année : grâce à vous, 2026 s’est terminée dans la sérénité. Un merci tout particulier à celles et ceux qui m’ont donné tant de force alors que je prenais un nouveau départ dans un nouvel endroit.",
-      "J’espère que 2027 nous apportera à tous un peu plus de bienveillance, et un monde où l’on vit ensemble en paix, en prenant soin les uns des autres. Je vous souhaite une très belle année, et merci, encore et toujours.",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
     code: "de",
     lang: "de",
     label: "Deutsch",
@@ -170,17 +143,32 @@ const cards: Card[] = [
     sign: "Yeongbin Kwon",
   },
   {
-    code: "hi",
-    lang: "hi",
-    label: "हिन्दी",
+    code: "af",
+    lang: "af",
+    label: "Afrikaans",
     vertical: false,
-    title: "नववर्ष की शुभकामनाएँ",
+    title: "Gelukkige Nuwejaar",
     sub: "2027",
-    zodiac: "भेड़ का वर्ष",
-    heading: "हार्दिक शुभकामनाएँ",
+    zodiac: "Jaar van die Skaap",
+    heading: "Beste wense",
     body: [
-      "बीते साल आपकी हर मदद के लिए बहुत-बहुत धन्यवाद। आपकी वजह से 2026 सुख-शांति से बीता। नई जगह पर नई शुरुआत करते समय जिन्होंने मुझे इतना हौसला दिया, उन सभी का ख़ास तौर पर शुक्रिया।",
-      "मेरी कामना है कि 2027 हम सबके लिए थोड़ी और दयालुता लेकर आए, और ऐसी दुनिया बने जहाँ हम मिल-जुलकर शांति से रहें और एक-दूसरे का ख़याल रखें। नए साल की ढेरों शुभकामनाएँ, और हमेशा की तरह, दिल से धन्यवाद।",
+      "Baie dankie vir al julle hulp die afgelope jaar. Danksy julle kon ek 2026 rustig en veilig afsluit. ’n Spesiale dankie aan almal wat my soveel krag gegee het toe ek op ’n nuwe plek ’n nuwe begin gemaak het.",
+      "Ek hoop 2027 bring vir ons almal ’n bietjie meer vriendelikheid, en ’n wêreld waar ons in vrede saamleef en na mekaar omsien. Ek wens julle ’n gelukkige nuwe jaar toe, en soos altyd, baie dankie.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "fr",
+    lang: "fr",
+    label: "Français",
+    vertical: false,
+    title: "Bonne année",
+    sub: "2027",
+    zodiac: "Année du Mouton",
+    heading: "Meilleurs vœux",
+    body: [
+      "Merci pour toute l’aide que vous m’avez apportée cette année : grâce à vous, 2026 s’est terminée dans la sérénité. Un merci tout particulier à celles et ceux qui m’ont donné tant de force alors que je prenais un nouveau départ dans un nouvel endroit.",
+      "J’espère que 2027 nous apportera à tous un peu plus de bienveillance, et un monde où l’on vit ensemble en paix, en prenant soin les uns des autres. Je vous souhaite une très belle année, et merci, encore et toujours.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -196,6 +184,81 @@ const cards: Card[] = [
     body: [
       "Muchas gracias por todo el apoyo que me han dado este año: con su ayuda he podido despedir 2026 en paz y sin sobresaltos. Y un agradecimiento muy especial a quienes me dieron tanta fuerza al empezar de nuevo en un lugar nuevo.",
       "Ojalá 2027 nos traiga a todos un poco más de bondad, y un mundo en el que convivamos en paz y cuidemos unos de otros. Les deseo un muy feliz Año Nuevo, y gracias, como siempre.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "pt",
+    lang: "pt",
+    label: "Português",
+    vertical: false,
+    title: "Feliz Ano Novo",
+    sub: "2027",
+    zodiac: "Ano da Ovelha",
+    heading: "Com os melhores votos",
+    body: [
+      "Agradeço de coração toda a ajuda que me deram ao longo deste ano: graças a vocês, 2026 terminou em paz e tranquilidade. Um agradecimento muito especial a todas as pessoas que me deram tanta força quando recomecei num lugar novo.",
+      "Espero que 2027 traga a todos nós um pouco mais de bondade, e um mundo em que vivamos juntos em paz e cuidemos uns dos outros. Desejo a todos um feliz Ano Novo e, como sempre, muito agradeço.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "it",
+    lang: "it",
+    label: "Italiano",
+    vertical: false,
+    title: "Felice anno nuovo",
+    sub: "2027",
+    zodiac: "Anno della Pecora",
+    heading: "I più cari auguri",
+    body: [
+      "Grazie di cuore per tutto l’aiuto che mi avete dato nell’anno passato. Grazie a voi, il 2026 si è concluso in pace e serenità. Un ringraziamento speciale a chi mi ha dato tanta forza mentre ricominciavo in un posto nuovo.",
+      "Spero che il 2027 porti a tutti noi un po’ più di gentilezza, e un mondo in cui vivere insieme in pace e prenderci cura gli uni degli altri. Vi auguro un felice anno nuovo e, come sempre, grazie.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "el",
+    lang: "el",
+    label: "Ελληνικά",
+    vertical: false,
+    title: "Καλή Χρονιά",
+    sub: "2027",
+    zodiac: "Χρονιά του Προβάτου",
+    heading: "Χρόνια Πολλά",
+    body: [
+      "Σας ευχαριστώ για όλη τη βοήθειά σας τη χρονιά που πέρασε· χάρη σε εσάς, το 2026 έκλεισε ήρεμα και όμορφα. Ένα ιδιαίτερο ευχαριστώ σε όσους μου έδωσαν τόση δύναμη καθώς έκανα μια νέα αρχή σε έναν καινούριο τόπο.",
+      "Εύχομαι το 2027 να φέρει σε όλους μας λίγη περισσότερη καλοσύνη, και έναν κόσμο όπου ζούμε μαζί ειρηνικά και φροντίζουμε ο ένας τον άλλον. Καλή χρονιά, και σας ευχαριστώ, όπως πάντα.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "hy",
+    lang: "hy",
+    label: "Հայերեն",
+    vertical: false,
+    title: "Շնորհավոր Նոր տարի",
+    sub: "2027",
+    zodiac: "Ոչխարի տարի",
+    heading: "Ջերմ մաղթանքներ",
+    body: [
+      "Շնորհակալություն անցած տարվա ընթացքում ցուցաբերած ողջ օգնության համար։ Ձեր շնորհիվ 2026 թվականն ավարտվեց ապահով և խաղաղ։ Առանձնահատուկ շնորհակալություն բոլոր նրանց, ովքեր ինձ այդքան ուժ տվեցին, երբ նոր վայրում նոր սկիզբ էի դնում։",
+      "Հուսով եմ՝ 2027 թվականը բոլորիս մի փոքր ավելի շատ բարություն կբերի, և մենք կապրենք մի աշխարհում, որտեղ խաղաղ ենք միասին և հոգ ենք տանում միմյանց մասին։ Շնորհավոր Նոր տարի, և, ինչպես միշտ, շնորհակալ եմ։",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "ka",
+    lang: "ka",
+    label: "ქართული",
+    vertical: false,
+    title: "გილოცავთ ახალ წელს",
+    sub: "2027",
+    zodiac: "ცხვრის წელი",
+    heading: "საუკეთესო სურვილებით",
+    body: [
+      "დიდი მადლობა გასული წლის განმავლობაში გაწეული დახმარებისთვის. თქვენი წყალობით 2026 წელი მშვიდად და უსაფრთხოდ დასრულდა. განსაკუთრებული მადლობა ყველას, ვინც ამხელა ძალა მომცა, როცა ახალ ადგილას ყველაფერს თავიდან ვიწყებდი.",
+      "იმედი მაქვს, 2027 წელი ყველა ჩვენგანს ცოტა მეტ სიკეთეს მოგვიტანს და ვიცხოვრებთ სამყაროში, სადაც მშვიდობიანად ვართ ერთად და ერთმანეთზე ვზრუნავთ. გილოცავთ ახალ წელს და, როგორც ყოველთვის, დიდ მადლობას გიხდით.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -218,6 +281,39 @@ const cards: Card[] = [
     sign: "Yeongbin Kwon",
   },
   {
+    code: "fa",
+    lang: "fa",
+    label: "فارسی",
+    vertical: false,
+    rtl: true,
+    title: "سال نو مبارک",
+    sub: "۲۰۲۷",
+    zodiac: "سال گوسفند",
+    heading: "با بهترین آرزوها",
+    // میلادی marks the year as Gregorian: the Iranian year turns at Nowruz.
+    body: [
+      "از همهٔ کمک‌هایتان در سال گذشته بسیار سپاسگزارم. به لطف شما، سال ۲۰۲۶ میلادی به سلامتی و در آرامش به پایان رسید. سپاس ویژه از همهٔ کسانی که هنگام شروعی تازه در جایی تازه، این‌همه به من نیرو دادند.",
+      "امیدوارم سال ۲۰۲۷ برای همهٔ ما اندکی مهربانی بیشتر به همراه بیاورد، و جهانی که در آن در صلح کنار هم زندگی کنیم و هوای یکدیگر را داشته باشیم. سال نو میلادی مبارک، و مثل همیشه، از شما سپاسگزارم.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "ps",
+    lang: "ps",
+    label: "پښتو",
+    vertical: false,
+    rtl: true,
+    title: "نوی کال مو مبارک",
+    sub: "۲۰۲۷",
+    zodiac: "د پسه کال",
+    heading: "د نوي کال نېکې هیلې",
+    body: [
+      "په تېر کال کې ستاسو د هرې مرستې ډېره مننه. ستاسو له برکته ۲۰۲۶ کال په خیر او سکون تېر شو. له ټولو هغو کسانو ځانګړې مننه چې په نوي ځای کې د نوي پیل پر مهال یې ما ته دومره ځواک راکړ.",
+      "هیله لرم چې ۲۰۲۷ کال موږ ټولو ته لږ نوره مهرباني راوړي، او داسې نړۍ ولرو چې پکې په سوله کې یوځای ژوند وکړو او د یو بل خیال وساتو. نوی کال مو مبارک شه، او د تل په څېر، له زړه مننه.",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
     code: "ur",
     lang: "ur",
     label: "اردو",
@@ -230,6 +326,21 @@ const cards: Card[] = [
     body: [
       "پچھلے سال آپ کی ہر مدد کا بہت شکریہ۔ آپ کی بدولت 2026 خیریت اور سکون سے گزرا۔ نئی جگہ پر نئی شروعات کرتے ہوئے جنہوں نے مجھے اتنا حوصلہ دیا، ان سب کا خاص طور پر شکریہ۔",
       "میری دعا ہے کہ 2027 ہم سب کے لیے تھوڑی اور مہربانی لائے، اور ایسی دنیا بنے جہاں ہم امن سے مل جل کر رہیں اور ایک دوسرے کا خیال رکھیں۔ نیا سال مبارک ہو، اور ہمیشہ کی طرح، دل سے شکریہ۔",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "hi",
+    lang: "hi",
+    label: "हिन्दी",
+    vertical: false,
+    title: "नववर्ष की शुभकामनाएँ",
+    sub: "2027",
+    zodiac: "भेड़ का वर्ष",
+    heading: "हार्दिक शुभकामनाएँ",
+    body: [
+      "बीते साल आपकी हर मदद के लिए बहुत-बहुत धन्यवाद। आपकी वजह से 2026 सुख-शांति से बीता। नई जगह पर नई शुरुआत करते समय जिन्होंने मुझे इतना हौसला दिया, उन सभी का ख़ास तौर पर शुक्रिया।",
+      "मेरी कामना है कि 2027 हम सबके लिए थोड़ी और दयालुता लेकर आए, और ऐसी दुनिया बने जहाँ हम मिल-जुलकर शांति से रहें और एक-दूसरे का ख़याल रखें। नए साल की ढेरों शुभकामनाएँ, और हमेशा की तरह, दिल से धन्यवाद।",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -249,17 +360,33 @@ const cards: Card[] = [
     sign: "Yeongbin Kwon",
   },
   {
-    code: "af",
-    lang: "af",
-    label: "Afrikaans",
+    code: "bo",
+    lang: "bo",
+    label: "བོད་ཡིག",
     vertical: false,
-    title: "Gelukkige Nuwejaar",
-    sub: "2027",
-    zodiac: "Jaar van die Skaap",
-    heading: "Beste wense",
+    // U+0F0C, the non-breaking tsheg, inside the words: no line break there.
+    title: "ལོ༌གསར་བཀྲ༌ཤིས་བདེ༌ལེགས།",
+    sub: "༢༠༢༧",
+    zodiac: "ལུག་ལོ།",
+    heading: "སྙིང་ཐག་པའི་སྨོན་འདུན།",
     body: [
-      "Baie dankie vir al julle hulp die afgelope jaar. Danksy julle kon ek 2026 rustig en veilig afsluit. ’n Spesiale dankie aan almal wat my soveel krag gegee het toe ek op ’n nuwe plek ’n nuwe begin gemaak het.",
-      "Ek hoop 2027 bring vir ons almal ’n bietjie meer vriendelikheid, en ’n wêreld waar ons in vrede saamleef en na mekaar omsien. Ek wens julle ’n gelukkige nuwe jaar toe, en soos altyd, baie dankie.",
+      "འདས་པའི་ལོ་གཅིག་རིང་ཁྱེད་རྣམས་ཀྱིས་རོགས་རམ་གནང་བར་ཐུགས་རྗེ་ཆེ་ཞུ། ཁྱེད་རྣམས་ཀྱི་བཀའ་དྲིན་ལ་བརྟེན་ནས་ཕྱི་ལོ་༢༠༢༦་བདེ་འཇགས་དང་ཞི་བདེའི་ངང་མཇུག་བསྒྲིལ་སོང་། ས་གནས་གསར་པར་འགོ་གསར་པ་འཛུགས་སྐབས་ང་ལ་སེམས་ཤུགས་ཆེན་པོ་གནང་མཁན་ཡོངས་ལ་དམིགས་བསལ་ཐུགས་རྗེ་ཆེ་ཞུ།",
+      "ཕྱི་ལོ་༢༠༢༧་ནང་ང་ཚོ་ཚང་མར་བྱམས་བརྩེ་སྔར་ལས་མང་བ་ཡོང་བ་དང་། ཞི་བདེའི་ངང་མཉམ་དུ་གནས་ནས་ཕན་ཚུན་ལ་ལྟ་སྐྱོང་བྱེད་པའི་འཇིག་རྟེན་ཞིག་ཡོང་བའི་རེ་བ་ཡོད། ལོ་གསར་བཀྲ་ཤིས་བདེ་ལེགས་ཞུ། རྟག་པར་བཞིན་ཐུགས་རྗེ་ཆེ།",
+    ],
+    sign: "Yeongbin Kwon",
+  },
+  {
+    code: "mn",
+    lang: "mn",
+    label: "Монгол",
+    vertical: false,
+    title: "Шинэ жилийн мэнд хүргэе",
+    sub: "2027",
+    zodiac: "Хонин жил",
+    heading: "Чин сэтгэлийн мэндчилгээ",
+    body: [
+      "Өнгөрсөн жилийн турш тусалж дэмжсэн та бүхэндээ баярлалаа. Та бүхний ачаар 2026 он амар тайван өндөрлөлөө. Шинэ газар шинээр гараагаа эхлэхэд минь их хүч өгсөн бүх хүнд онцгойлон талархаж байна.",
+      "2027 он бид бүхэнд арай илүү сайхан сэтгэлийг авчирч, бид эв найрамдалтай хамт амьдарч, бие биедээ анхаарал халамж тавьдаг ертөнц болоосой гэж хүсэж байна. Шинэ жилийн мэнд хүргэе, үргэлж баярлалаа.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -294,64 +421,18 @@ const cards: Card[] = [
     sign: "Yeongbin Kwon",
   },
   {
-    code: "pt",
-    lang: "pt",
-    label: "Português",
+    code: "am",
+    lang: "am",
+    label: "አማርኛ",
     vertical: false,
-    title: "Feliz Ano Novo",
+    title: "መልካም አዲስ ዓመት",
     sub: "2027",
-    zodiac: "Ano da Ovelha",
-    heading: "Com os melhores votos",
+    zodiac: "የበግ ዓመት",
+    heading: "መልካም ምኞት",
+    // እ.ኤ.አ. marks the year as Gregorian: Ethiopia's own calendar differs.
     body: [
-      "Agradeço de coração toda a ajuda que me deram ao longo deste ano: graças a vocês, 2026 terminou em paz e tranquilidade. Um agradecimento muito especial a todas as pessoas que me deram tanta força quando recomecei num lugar novo.",
-      "Espero que 2027 traga a todos nós um pouco mais de bondade, e um mundo em que vivamos juntos em paz e cuidemos uns dos outros. Desejo a todos um feliz Ano Novo e, como sempre, muito agradeço.",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "ps",
-    lang: "ps",
-    label: "پښتو",
-    vertical: false,
-    rtl: true,
-    title: "نوی کال مو مبارک",
-    sub: "۲۰۲۷",
-    zodiac: "د پسه کال",
-    heading: "د نوي کال نېکې هیلې",
-    body: [
-      "په تېر کال کې ستاسو د هرې مرستې ډېره مننه. ستاسو له برکته ۲۰۲۶ کال په خیر او سکون تېر شو. له ټولو هغو کسانو ځانګړې مننه چې په نوي ځای کې د نوي پیل پر مهال یې ما ته دومره ځواک راکړ.",
-      "هیله لرم چې ۲۰۲۷ کال موږ ټولو ته لږ نوره مهرباني راوړي، او داسې نړۍ ولرو چې پکې په سوله کې یوځای ژوند وکړو او د یو بل خیال وساتو. نوی کال مو مبارک شه، او د تل په څېر، له زړه مننه.",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "bo",
-    lang: "bo",
-    label: "བོད་ཡིག",
-    vertical: false,
-    // U+0F0C, the non-breaking tsheg, inside the words: no line break there.
-    title: "ལོ༌གསར་བཀྲ༌ཤིས་བདེ༌ལེགས།",
-    sub: "༢༠༢༧",
-    zodiac: "ལུག་ལོ།",
-    heading: "སྙིང་ཐག་པའི་སྨོན་འདུན།",
-    body: [
-      "འདས་པའི་ལོ་གཅིག་རིང་ཁྱེད་རྣམས་ཀྱིས་རོགས་རམ་གནང་བར་ཐུགས་རྗེ་ཆེ་ཞུ། ཁྱེད་རྣམས་ཀྱི་བཀའ་དྲིན་ལ་བརྟེན་ནས་ཕྱི་ལོ་༢༠༢༦་བདེ་འཇགས་དང་ཞི་བདེའི་ངང་མཇུག་བསྒྲིལ་སོང་། ས་གནས་གསར་པར་འགོ་གསར་པ་འཛུགས་སྐབས་ང་ལ་སེམས་ཤུགས་ཆེན་པོ་གནང་མཁན་ཡོངས་ལ་དམིགས་བསལ་ཐུགས་རྗེ་ཆེ་ཞུ།",
-      "ཕྱི་ལོ་༢༠༢༧་ནང་ང་ཚོ་ཚང་མར་བྱམས་བརྩེ་སྔར་ལས་མང་བ་ཡོང་བ་དང་། ཞི་བདེའི་ངང་མཉམ་དུ་གནས་ནས་ཕན་ཚུན་ལ་ལྟ་སྐྱོང་བྱེད་པའི་འཇིག་རྟེན་ཞིག་ཡོང་བའི་རེ་བ་ཡོད། ལོ་གསར་བཀྲ་ཤིས་བདེ་ལེགས་ཞུ། རྟག་པར་བཞིན་ཐུགས་རྗེ་ཆེ།",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "lg",
-    lang: "lg",
-    label: "Luganda",
-    vertical: false,
-    title: "Mukulike Omwaka Omuggya",
-    sub: "2027",
-    zodiac: "Omwaka gw’Endiga",
-    heading: "Omwaka Omulungi",
-    body: [
-      "Mwebale nnyo obuyambi bwonna bwe mwampa mu mwaka oguwedde. Olw’okubeera mmwe, omwaka 2026 guweddeko bulungi era mu mirembe. Okwebaza okw’enjawulo kugenda eri bonna abampa amaanyi amangi bwe nnali ntandika obupya mu kifo ekipya.",
-      "Nsuubira nti omwaka 2027 gunaatuleetera ffenna ekisa ekisingako, n’ensi mwe tubeera awamu mu mirembe era nga buli omu afaayo ku munne. Mbaagaliza omwaka omuggya ogw’essanyu, era nga bulijjo, mwebale nnyo.",
+      "ባለፈው ዓመት ላደረጋችሁልኝ እገዛ ሁሉ በጣም አመሰግናለሁ። በእናንተ እርዳታ እ.ኤ.አ. 2026 በሰላም ተጠናቀቀ። በአዲስ ቦታ አዲስ ሕይወት ስጀምር ትልቅ ብርታት ለሰጣችሁኝ ሁሉ ልዩ ምስጋናዬን አቀርባለሁ።",
+      "እ.ኤ.አ. 2027 ለሁላችንም ትንሽ ተጨማሪ ደግነትን፣ እንዲሁም በሰላም አብረን የምንኖርባትንና እርስ በርስ የምንተሳሰብባትን ዓለም እንዲያመጣልን እመኛለሁ። መልካም አዲስ ዓመት፣ እንደ ሁልጊዜውም ከልብ አመሰግናለሁ።",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -371,80 +452,17 @@ const cards: Card[] = [
     sign: "Yeongbin Kwon",
   },
   {
-    code: "mn",
-    lang: "mn",
-    label: "Монгол",
+    code: "lg",
+    lang: "lg",
+    label: "Luganda",
     vertical: false,
-    title: "Шинэ жилийн мэнд хүргэе",
+    title: "Mukulike Omwaka Omuggya",
     sub: "2027",
-    zodiac: "Хонин жил",
-    heading: "Чин сэтгэлийн мэндчилгээ",
+    zodiac: "Omwaka gw’Endiga",
+    heading: "Omwaka Omulungi",
     body: [
-      "Өнгөрсөн жилийн турш тусалж дэмжсэн та бүхэндээ баярлалаа. Та бүхний ачаар 2026 он амар тайван өндөрлөлөө. Шинэ газар шинээр гараагаа эхлэхэд минь их хүч өгсөн бүх хүнд онцгойлон талархаж байна.",
-      "2027 он бид бүхэнд арай илүү сайхан сэтгэлийг авчирч, бид эв найрамдалтай хамт амьдарч, бие биедээ анхаарал халамж тавьдаг ертөнц болоосой гэж хүсэж байна. Шинэ жилийн мэнд хүргэе, үргэлж баярлалаа.",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "am",
-    lang: "am",
-    label: "አማርኛ",
-    vertical: false,
-    title: "መልካም አዲስ ዓመት",
-    sub: "2027",
-    zodiac: "የበግ ዓመት",
-    heading: "መልካም ምኞት",
-    // እ.ኤ.አ. marks the year as Gregorian: Ethiopia's own calendar differs.
-    body: [
-      "ባለፈው ዓመት ላደረጋችሁልኝ እገዛ ሁሉ በጣም አመሰግናለሁ። በእናንተ እርዳታ እ.ኤ.አ. 2026 በሰላም ተጠናቀቀ። በአዲስ ቦታ አዲስ ሕይወት ስጀምር ትልቅ ብርታት ለሰጣችሁኝ ሁሉ ልዩ ምስጋናዬን አቀርባለሁ።",
-      "እ.ኤ.አ. 2027 ለሁላችንም ትንሽ ተጨማሪ ደግነትን፣ እንዲሁም በሰላም አብረን የምንኖርባትንና እርስ በርስ የምንተሳሰብባትን ዓለም እንዲያመጣልን እመኛለሁ። መልካም አዲስ ዓመት፣ እንደ ሁልጊዜውም ከልብ አመሰግናለሁ።",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "fa",
-    lang: "fa",
-    label: "فارسی",
-    vertical: false,
-    rtl: true,
-    title: "سال نو مبارک",
-    sub: "۲۰۲۷",
-    zodiac: "سال گوسفند",
-    heading: "با بهترین آرزوها",
-    // میلادی marks the year as Gregorian: the Iranian year turns at Nowruz.
-    body: [
-      "از همهٔ کمک‌هایتان در سال گذشته بسیار سپاسگزارم. به لطف شما، سال ۲۰۲۶ میلادی به سلامتی و در آرامش به پایان رسید. سپاس ویژه از همهٔ کسانی که هنگام شروعی تازه در جایی تازه، این‌همه به من نیرو دادند.",
-      "امیدوارم سال ۲۰۲۷ برای همهٔ ما اندکی مهربانی بیشتر به همراه بیاورد، و جهانی که در آن در صلح کنار هم زندگی کنیم و هوای یکدیگر را داشته باشیم. سال نو میلادی مبارک، و مثل همیشه، از شما سپاسگزارم.",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "ka",
-    lang: "ka",
-    label: "ქართული",
-    vertical: false,
-    title: "გილოცავთ ახალ წელს",
-    sub: "2027",
-    zodiac: "ცხვრის წელი",
-    heading: "საუკეთესო სურვილებით",
-    body: [
-      "დიდი მადლობა გასული წლის განმავლობაში გაწეული დახმარებისთვის. თქვენი წყალობით 2026 წელი მშვიდად და უსაფრთხოდ დასრულდა. განსაკუთრებული მადლობა ყველას, ვინც ამხელა ძალა მომცა, როცა ახალ ადგილას ყველაფერს თავიდან ვიწყებდი.",
-      "იმედი მაქვს, 2027 წელი ყველა ჩვენგანს ცოტა მეტ სიკეთეს მოგვიტანს და ვიცხოვრებთ სამყაროში, სადაც მშვიდობიანად ვართ ერთად და ერთმანეთზე ვზრუნავთ. გილოცავთ ახალ წელს და, როგორც ყოველთვის, დიდ მადლობას გიხდით.",
-    ],
-    sign: "Yeongbin Kwon",
-  },
-  {
-    code: "hy",
-    lang: "hy",
-    label: "Հայերեն",
-    vertical: false,
-    title: "Շնորհավոր Նոր տարի",
-    sub: "2027",
-    zodiac: "Ոչխարի տարի",
-    heading: "Ջերմ մաղթանքներ",
-    body: [
-      "Շնորհակալություն անցած տարվա ընթացքում ցուցաբերած ողջ օգնության համար։ Ձեր շնորհիվ 2026 թվականն ավարտվեց ապահով և խաղաղ։ Առանձնահատուկ շնորհակալություն բոլոր նրանց, ովքեր ինձ այդքան ուժ տվեցին, երբ նոր վայրում նոր սկիզբ էի դնում։",
-      "Հուսով եմ՝ 2027 թվականը բոլորիս մի փոքր ավելի շատ բարություն կբերի, և մենք կապրենք մի աշխարհում, որտեղ խաղաղ ենք միասին և հոգ ենք տանում միմյանց մասին։ Շնորհավոր Նոր տարի, և, ինչպես միշտ, շնորհակալ եմ։",
+      "Mwebale nnyo obuyambi bwonna bwe mwampa mu mwaka oguwedde. Olw’okubeera mmwe, omwaka 2026 guweddeko bulungi era mu mirembe. Okwebaza okw’enjawulo kugenda eri bonna abampa amaanyi amangi bwe nnali ntandika obupya mu kifo ekipya.",
+      "Nsuubira nti omwaka 2027 gunaatuleetera ffenna ekisa ekisingako, n’ensi mwe tubeera awamu mu mirembe era nga buli omu afaayo ku munne. Mbaagaliza omwaka omuggya ogw’essanyu, era nga bulijjo, mwebale nnyo.",
     ],
     sign: "Yeongbin Kwon",
   },
@@ -973,7 +991,7 @@ const segs = (text: string, c: Card): Seg[] => {
   .picker-btn:lang(hy) { font-family: "Noto Serif Armenian", serif; font-size: 1.05rem; }
   .picker-btn:lang(bo) { font-family: "Noto Serif Tibetan", serif; }
   /* Adobe Caslon's ascent/descent sit its glyphs high in a centred line box. */
-  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es), :lang(af), :lang(id), :lang(tet), :lang(pt), :lang(lg), :lang(sw)) { padding-top: 0.2em; }
+  .picker-btn:is(:lang(en), :lang(fr), :lang(de), :lang(nl), :lang(es), :lang(it), :lang(af), :lang(id), :lang(tet), :lang(pt), :lang(lg), :lang(sw)) { padding-top: 0.2em; }
   .picker-btn:hover,
   .picker-btn:focus-visible {
     transform: translateY(-2px);
@@ -1381,6 +1399,7 @@ const segs = (text: string, c: Card): Seg[] => {
      the card as a whole. */
   .lang-hi { font-family: linotype-devanagari, adobe-caslon-pro, serif; }
   .lang-es,
+  .lang-it,
   .lang-af,
   .lang-id,
   .lang-tet,
@@ -1451,6 +1470,11 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-ur .msg-heading { line-height: 2; font-size: 6.5cqw !important; }
   .lang-ur .msg-body { line-height: 2.35; font-size: 4cqw !important; text-wrap: pretty; }
   .lang-ur :is(.port-title, .land-title) { line-height: 1.9; }
+  /* Persian: Nastaliq for the display lines only, as on a printed greeting;
+     the message, year and caption stay in Naskh, the usual face for text. */
+  .lang-fa :is(.port-title, .land-title, .msg-heading) { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif; }
+  .lang-fa :is(.port-title, .land-title) { line-height: 1.9; }
+  .lang-fa .msg-heading { line-height: 2; font-size: 6.5cqw !important; }
   .lang-ko { font-family: adobe-caslon-pro, et-book, "OnulSamhwa", "AppleMyungjo", serif; }
   .lang-ko .port-title,
   .lang-ko .land-title { font-family: "OnulKangsan", "OnulSamhwa", serif; font-weight: 400; }
@@ -1519,6 +1543,7 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-nl .port-title,
   .lang-hi .port-title,
   .lang-es .port-title,
+  .lang-it .port-title,
   .lang-ar .port-title,
   .lang-bn .port-title,
   .lang-af .port-title,
@@ -1554,6 +1579,7 @@ const segs = (text: string, c: Card): Seg[] => {
   .lang-lg .land-title,
   .lang-sw .land-title,
   .lang-mn .land-title,
+  .lang-it .land-title,
   .lang-es .land-title { font-weight: 400; font-style: italic; }
   .lang-bo .port-title { font-size: 10cqw !important; }
   /* Devanagari, Bengali, Tibetan, Ethiopic, Georgian, Armenian and Arabic script have no italic: upright titles. */
